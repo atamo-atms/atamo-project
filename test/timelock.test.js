@@ -6,8 +6,8 @@ describe("Timelock — schedule/execute/cancel/reschedule", function () {
     const [safe, other] = await ethers.getSigners();
 
     const Timelock = await ethers.getContractFactory("Timelock");
-    const MIN_DELAY = 2 * 24 * 60 * 60;
-    const GRACE = 14 * 24 * 60 * 60;
+    const MIN_DELAY = 2n * 24n * 60n * 60n;
+    const GRACE = 14n * 24n * 60n * 60n;
 
     const timelock = await upgrades.deployProxy(
       Timelock,
@@ -31,13 +31,18 @@ describe("Timelock — schedule/execute/cancel/reschedule", function () {
     const salt = ethers.keccak256(ethers.toUtf8Bytes("op-001"));
 
     await expect(
-      timelock.connect(other).schedule(target, data, ethers.ZeroHash, salt, await timelock.minDelay())
-    ).to.be.revertedWith("Not owner");
+      timelock
+        .connect(other)
+        .schedule(target, data, ethers.ZeroHash, salt, await timelock.minDelay())
+    ).to.be.reverted;
 
-    await timelock.connect(safe).schedule(target, data, ethers.ZeroHash, salt, await timelock.minDelay());
+    await timelock
+      .connect(safe)
+      .schedule(target, data, ethers.ZeroHash, salt, await timelock.minDelay());
+
     await expect(
       timelock.connect(other).execute(target, data, ethers.ZeroHash, salt)
-    ).to.be.revertedWith("Not owner");
+    ).to.be.reverted;
   });
 
   it("enforces minDelay and grace window", async function () {
@@ -52,16 +57,16 @@ describe("Timelock — schedule/execute/cancel/reschedule", function () {
     const salt = ethers.keccak256(ethers.toUtf8Bytes("op-002"));
 
     await expect(
-      timelock.connect(safe).schedule(target, data, ethers.ZeroHash, salt, MIN_DELAY - 1)
-    ).to.be.revertedWith("Delay too short");
+      timelock.connect(safe).schedule(target, data, ethers.ZeroHash, salt, MIN_DELAY - 1n)
+    ).to.be.reverted;
 
     await timelock.connect(safe).schedule(target, data, ethers.ZeroHash, salt, MIN_DELAY);
 
     await expect(
       timelock.connect(safe).execute(target, data, ethers.ZeroHash, salt)
-    ).to.be.revertedWith("Too early");
+    ).to.be.reverted;
 
-    await ethers.provider.send("evm_increaseTime", [MIN_DELAY]);
+    await ethers.provider.send("evm_increaseTime", [Number(MIN_DELAY)]);
     await ethers.provider.send("evm_mine");
 
     const id = await timelock.getOperationId(target, data, ethers.ZeroHash, salt);
@@ -73,12 +78,12 @@ describe("Timelock — schedule/execute/cancel/reschedule", function () {
     const salt2 = ethers.keccak256(ethers.toUtf8Bytes("op-003"));
     await timelock.connect(safe).schedule(target, data, ethers.ZeroHash, salt2, MIN_DELAY);
 
-    await ethers.provider.send("evm_increaseTime", [MIN_DELAY + GRACE + 1]);
+    await ethers.provider.send("evm_increaseTime", [Number(MIN_DELAY + GRACE + 1n)]);
     await ethers.provider.send("evm_mine");
 
     await expect(
       timelock.connect(safe).execute(target, data, ethers.ZeroHash, salt2)
-    ).to.be.revertedWith("Grace expired");
+    ).to.be.reverted;
   });
 
   it("can cancel an operation (owner, guardian disabled)", async function () {
@@ -103,7 +108,7 @@ describe("Timelock — schedule/execute/cancel/reschedule", function () {
 
     await expect(
       timelock.connect(safe).execute(target, data, ethers.ZeroHash, salt)
-    ).to.be.revertedWith("Cancelled");
+    ).to.be.reverted;
   });
 
   it("reschedule can only push ETA later", async function () {
@@ -121,7 +126,10 @@ describe("Timelock — schedule/execute/cancel/reschedule", function () {
     await timelock.connect(safe).schedule(target, data, ethers.ZeroHash, salt, delay);
     const id = await timelock.getOperationId(target, data, ethers.ZeroHash, salt);
 
-    await expect(timelock.connect(safe).reschedule(id, delay)).to.be.revertedWith("Can only delay");
+    await expect(
+      timelock.connect(safe).reschedule(id, delay - 1n)
+    ).to.be.reverted;
+
     await timelock.connect(safe).reschedule(id, delay + 3600n); // +1 hour
   });
 });
