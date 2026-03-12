@@ -114,7 +114,7 @@ ATAMO does **not** grant ownership, equity, dividends, or legal claims.
 
 ## Governance Architecture Diagram
 
-![ATAMO Governance Architecture](architecture-diagram.svg)
+![ATAMO Governance Architecture](docs/architecture-diagram.svg)
 
 ------------------------------------------------------------------------
 
