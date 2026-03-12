@@ -1,0 +1,9 @@
+# ATAMO example checksum file for a release bundle
+# Replace each SHA256 value with the real output from:
+# sha256sum <filename>
+
+REPLACE_WITH_REAL_SHA256  atamo-v1.0.0-source.tar.gz
+REPLACE_WITH_REAL_SHA256  deployment-manifest.mainnet.json
+REPLACE_WITH_REAL_SHA256  deployment-records-full.mainnet.json
+REPLACE_WITH_REAL_SHA256  ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt
+REPLACE_WITH_REAL_SHA256  SIGNED_RELEASE.md

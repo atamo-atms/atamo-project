@@ -1,0 +1,62 @@
+ATAMO OFFICIAL DEPLOYMENT STATEMENT
+
+Statement date: 2026-03-09
+Project: ATAMO
+Network: Ethereum Mainnet
+Chain ID: 1
+
+Signing identity:
+Name: ATAMO Release Key
+PGP fingerprint: 05E539A205D133DE44460BD6331109D8AFF8B090
+
+Official statement:
+This signed statement designates the following contracts and control addresses as the official ATAMO production deployment on Ethereum mainnet as of the statement date above.
+
+Critical token-address statement:
+The official ATAMO token on mainnet is the proxy at 0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82. The implementation contract is not the user-facing token.
+
+Official addresses:
+ATAMO token proxy: 0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82
+ATAMO token implementation: 0x8d7896bf6326cf1A17496136D13a3C8C916d07f9
+Deliberation Period timelock proxy: 0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e
+Deliberation Period timelock implementation: 0xaa6aC50f21fFA895C0F1e5446E41f34Bb3c7FE5c
+Governance: 0x90a8215E7c9a7993927C7e9f1De48808548ac491
+ATAMO Custodian Safe: 0xe3b72bdb899364ce86949746D31CCba5f384b949
+
+Deployment transactions:
+ATAMO token proxy deployment tx: 0xb1a4caa4a7e1d1b5cd4a4b376bd80324cab78801b0abdb083b64dc4b76669697
+ATAMO token implementation deployment tx: 0x0dbf5e928e19b7267e1eedf66414ca229d6084707e7e966518ef7fa9831dfc56
+Timelock proxy deployment tx: 0x1ea5cd36892639769a9c1cf4d2b928394323e35af4bdd984147904853c0778e1
+Timelock implementation deployment tx: 0xd69dded0522699f9e7df2d6ae8cd2384a8c834923b3a999b175b3e76dbf4a0f1
+Governance deployment tx: 0xf01dbbeebaedb0c056815bf15897f369c31a180b1516d243c34c5657161612c3
+
+Deployment blocks:
+ATAMO token proxy block: 24556713
+ATAMO token implementation block: 24556712
+Timelock proxy block: 24556330
+Timelock implementation block: 24556329
+Governance block: 24556944
+
+Deployment timestamps:
+ATAMO token proxy timestamp: Feb-28-2026 04:46:47 PM UTC
+ATAMO token implementation timestamp: Feb-28-2026 04:46:35 PM UTC
+Timelock proxy timestamp: Feb-28-2026 03:29:11 PM UTC
+Timelock implementation timestamp: Feb-28-2026 03:28:59 PM UTC
+Governance timestamp: Feb-28-2026 05:33:11 PM UTC
+
+Explorer references:
+ATAMO token proxy explorer URL: https://etherscan.io/address/0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82
+ATAMO token implementation explorer URL: https://etherscan.io/address/0x8d7896bf6326cf1A17496136D13a3C8C916d07f9
+Timelock proxy explorer URL: https://etherscan.io/address/0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e
+Timelock implementation explorer URL: https://etherscan.io/address/0xaa6aC50f21fFA895C0F1e5446E41f34Bb3c7FE5c
+Governance explorer URL: https://etherscan.io/address/0x90a8215E7c9a7993927C7e9f1De48808548ac491
+ATAMO Custodian Safe URL: https://app.safe.global/home?safe=eth:0xe3b72bdb899364ce86949746D31CCba5f384b949
+
+Release materials associated with this statement:
+Git tag: <FILL_AFTER_TAG_CREATED>
+Git commit: <FILL_AFTER_FIRST_SIGNED_COMMIT>
+Source archive SHA256: <FILL_AFTER_SOURCE_ARCHIVE_CREATED>
+Deployment manifest SHA256: <RUN sha256sum deployment-manifest.mainnet.json>
+
+Full deployment input data:
+See deployment-records-full.json.

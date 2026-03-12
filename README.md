@@ -1,0 +1,337 @@
+# ATAMO (ATMS)
+
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Solidity](https://img.shields.io/badge/solidity-0.8.22-blue)
+![Network](https://img.shields.io/badge/network-Ethereum%20Mainnet-black)
+![Standard](https://img.shields.io/badge/token-ERC--20-green)
+![Security](https://img.shields.io/badge/security-multisig%20%2B%20timelock-orange)
+![Docs](https://img.shields.io/badge/docs-available-brightgreen)
+![Status](https://img.shields.io/badge/status-mainnet%20ready-success)
+
+**A time-delayed, multisig-controlled ERC-20 token with auditable governance, release signing, and upgrade safety.**
+
+------------------------------------------------------------------------
+
+## Overview
+
+ATAMO is an Ethereum mainnet token designed around one core rule:
+
+**No single person should ever have the power to control the token.**
+
+All administrative actions — minting, pausing, upgrades, and parameter
+changes — require:
+
+1. **2-of-3 multisig approval (Safe)**
+2. **An enforced on-chain delay (Deliberation Period Timelock)**
+3. **Public visibility before execution**
+
+This makes ATAMO closer to governed infrastructure than a traditional
+admin-key token.
+
+------------------------------------------------------------------------
+
+## What Users Can Do
+
+ATAMO behaves as a standard ERC-20 token. Users can:
+
+- Hold ATAMO in any Ethereum wallet
+- Transfer ATAMO between addresses
+- Interact with smart contracts that accept ERC-20 tokens
+- Verify governance actions publicly onchain
+
+ATAMO does **not** grant ownership, equity, dividends, or legal claims.
+
+------------------------------------------------------------------------
+
+## Key Properties
+
+| Property | Value |
+|--------|------|
+| Token Name | ATAMO |
+| Symbol | ATMS |
+| Network | Ethereum Mainnet |
+| Standard | ERC-20 |
+| Decimals | 18 |
+| Smallest Unit | STILL |
+| Max Mintable Supply | 200,000,000 ATAMO |
+| Upgradeability | UUPS Proxy |
+| Admin Control | Multisig + Timelock |
+| Guardian | Disabled |
+
+------------------------------------------------------------------------
+
+## Security Architecture
+
+    ATAMO Custodian Safe (2 of 3)
+            │
+            ▼
+    Deliberation Period (Timelock Proxy)
+            │
+            ▼
+    ATAMO Token Proxy
+            │
+            ▼
+    Token Implementation
+
+### What this means
+
+No wallet — including the deployer — can directly:
+
+- mint tokens
+- pause transfers
+- upgrade the contract
+
+Every privileged action must be:
+
+1. Proposed  
+2. Scheduled  
+3. Wait a minimum of **2 days**  
+4. Executed onchain
+
+The blockchain enforces this.
+
+------------------------------------------------------------------------
+
+## Official Mainnet Addresses
+
+- **ATAMO Custodian Safe:** `0xe3b72bdb899364ce86949746D31CCba5f384b949`
+- **Timelock proxy:** `0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e`
+- **Token proxy:** `0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82`
+- **Token implementation:** `0x8d7896bf6326cf1A17496136D13a3C8C916d07f9`
+- **Governance helper:** `0x90a8215E7c9a7993927C7e9f1De48808548ac491`
+
+> The official ATAMO token on mainnet is the proxy at `0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82`. The implementation contract is not the user-facing token.
+
+------------------------------------------------------------------------
+
+## Upgrade Safety
+
+Production control chain:
+
+- **ATAMO Custodian Safe:** `0xe3b72bdb899364ce86949746D31CCba5f384b949`
+- **Timelock proxy:** `0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e`
+- **Token proxy:** `0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82`
+
+Validation commands:
+
+```bash
+npm run validate:token
+npm run validate:timelock
+```
+
+Validation scripts:
+
+- `scripts/validateUpgradeToken.js`
+- `scripts/validateUpgradeTimelock.js`
+
+See also: [`docs/UPGRADE_POLICY.md`](docs/UPGRADE_POLICY.md)
+
+------------------------------------------------------------------------
+
+## Public Verification (No Trust Required)
+
+Anyone can verify the system from a clean computer.
+
+### Step 1 — Verify the Token
+
+Search on Etherscan:
+
+`0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82`
+
+Open: **Contract → Read as Proxy**
+
+Expected:
+
+| Function | Result |
+|---------|--------|
+| name() | ATAMO |
+| symbol() | ATMS |
+| decimals() | 18 |
+| owner() | 0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e |
+| timelock() | 0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e |
+
+### Step 2 — Verify Governance Control
+
+Search:
+
+`0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e`
+
+Open: **Contract → Read as Proxy**
+
+| Function | Expected |
+|---------|----------|
+| owner() | `0xe3b72bdb899364ce86949746D31CCba5f384b949` |
+| minDelay() | 172800 |
+| gracePeriod() | 1209600 |
+| guardian() | 0x0000000000000000000000000000000000000000 |
+
+This proves:
+
+- The token is not owned by a private wallet
+- Multisig controls governance
+- A mandatory delay exists before administrative actions
+
+------------------------------------------------------------------------
+
+## Audit Status
+
+Currently unaudited.  
+Independent audit recommended before large integrations.
+
+------------------------------------------------------------------------
+
+## Documentation
+
+Full documentation is available in the project docs directory.
+
+- **Quickstart:** [`docs/QUICKSTART.md`](docs/QUICKSTART.md)
+- **Documentation Index:** [`docs/INDEX.md`](docs/INDEX.md)
+- **Changelog / Releases:** [`CHANGELOG.md`](CHANGELOG.md)
+- **Security Policy:** [`SECURITY.md`](SECURITY.md)
+- **Security Release Process:** [`SECURITY_RELEASE_PROCESS.md`](SECURITY_RELEASE_PROCESS.md)
+
+### Core Documentation
+
+- **Deployment Record:** [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
+- **Public Verification Guide:** [`docs/VERIFYING.md`](docs/VERIFYING.md)
+- **Architecture Overview:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- **Technical Specification:** [`docs/SPEC.md`](docs/SPEC.md)
+- **Whitepaper:** [`docs/WHITEPAPER.md`](docs/WHITEPAPER.md)
+
+### Release Integrity & Trust Verification
+
+- **Contract Authenticity Statement Guide:** [`docs/CONTRACT_AUTHENTICITY_AND_DEPLOYMENT_STATEMENT.md`](docs/CONTRACT_AUTHENTICITY_AND_DEPLOYMENT_STATEMENT.md)
+- **PGP Key & Signing Workflow:** [`docs/PGP_KEY_AND_SIGNING_STEP_BY_STEP.md`](docs/PGP_KEY_AND_SIGNING_STEP_BY_STEP.md)
+- **Release Signing Workflow:** [`docs/RELEASE_SIGNING.md`](docs/RELEASE_SIGNING.md)
+- **Reproducible Builds:** [`docs/REPRODUCIBLE_BUILD.md`](docs/REPRODUCIBLE_BUILD.md)
+
+### Security
+
+- **Security Overview:** [`docs/SECURITY.md`](docs/SECURITY.md)
+- **Security Architecture:** [`docs/SECURITY_ARCHITECTURE.md`](docs/SECURITY_ARCHITECTURE.md)
+- **Security Model:** [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md)
+- **Threat Model:** [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md)
+- **Protocol Invariants:** [`docs/PROTOCOL_INVARIANTS.md`](docs/PROTOCOL_INVARIANTS.md)
+- **Audit Preparation:** [`docs/AUDIT_PREPARATION.md`](docs/AUDIT_PREPARATION.md)
+- **Risk Disclosures:** [`docs/RISK_DISCLOSURES.md`](docs/RISK_DISCLOSURES.md)
+- **Signer Compromise Emergency Playbook:** [`docs/SIGNER-COMPROMISE-PLAYBOOK.md`](docs/SIGNER-COMPROMISE-PLAYBOOK.md)
+- **Trust Verification Checklist:** [`docs/TRUST_VERIFICATION_CHECKLIST.md`](docs/TRUST_VERIFICATION_CHECKLIST.md)
+
+## Transparency & Monitoring
+
+ATAMO governance actions are fully observable onchain.
+
+Operators and users are encouraged to monitor:
+
+- **Safe multisig transaction queue**
+- **Timelock scheduled operations**
+- **Token mint events**
+- **Token upgrade requests**
+
+Monitoring documentation:
+
+- **Monitoring Guide:** [`docs/MONITORING.md`](docs/MONITORING.md)
+- **Signer Runbook:** [`docs/RUNBOOK.md`](docs/RUNBOOK.md)
+
+Recommended monitoring targets:
+
+- Timelock `OperationScheduled`
+- Timelock `OperationExecuted`
+- Timelock `OperationCancelled`
+- Token `Transfer` (mint events from `0x0`)
+- Token `Upgraded`
+
+This transparency allows external observers to detect governance actions before execution.
+
+### Governance & Operations
+
+- **Governance Model:** [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md)
+- **Operational Procedures:** [`docs/OPERATIONS.md`](docs/OPERATIONS.md)
+- **Signer Runbook:** [`docs/RUNBOOK.md`](docs/RUNBOOK.md)
+
+### Protocol Design
+
+- **Why Timelocks Matter:** [`docs/TIMELOCK.md`](docs/TIMELOCK.md)
+- **Upgrade Policy:** [`docs/UPGRADE_POLICY.md`](docs/UPGRADE_POLICY.md)
+
+### Integrations
+
+- **Exchange Integration:** [`docs/EXCHANGE-INTEGRATION.md`](docs/EXCHANGE-INTEGRATION.md)
+
+### Development
+
+- **Build Guide:** [`docs/BUILD.md`](docs/BUILD.md)
+- **Reproducible Builds:** [`docs/REPRODUCIBLE_BUILD.md`](docs/REPRODUCIBLE_BUILD.md)
+- **Monitoring Guide:** [`docs/MONITORING.md`](docs/MONITORING.md)
+- **Testing Guide:** [`TESTING.md`](TESTING.md)
+
+------------------------------------------------------------------------
+
+## Responsible Disclosure
+
+Security researchers who discover a vulnerability are encouraged to
+report it privately before public disclosure.
+
+Please include:
+
+- description of the issue
+- steps to reproduce
+- potential impact
+- suggested mitigation (if known)
+
+Reports can be submitted to:
+
+**security@atamo-atms.org**
+
+For full disclosure policy see:
+[`SECURITY_CONTACT.md`](SECURITY_CONTACT.md)
+
+Responsible disclosure allows issues to be fixed before they can be
+exploited.
+
+------------------------------------------------------------------------
+
+## Official Links
+
+- **Website:** `www.atamo-atms.org`
+- **Security contact:** `security@atamo-atms.org`
+
+------------------------------------------------------------------------
+
+## Repository Structure
+
+    contracts/
+      Timelock.sol
+      SecureToken.sol
+      SecureTokenGovernance.sol
+
+    scripts/
+      deployTimelock.js
+      deployToken.js
+      deployGovernance.js
+      validateUpgradeToken.js
+      validateUpgradeTimelock.js
+      sign-release-example.sh
+      verify-release-example.sh
+
+    docs/
+      (see INDEX.md)
+
+    templates/
+      ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt
+      deployment-manifest.json
+      deployment-records-full.json
+      release-checksums.sha256.example
+
+------------------------------------------------------------------------
+
+## Disclaimer
+
+ATAMO is open-source software deployed on a public blockchain.
+
+No guarantees are provided regarding value, liquidity, market
+acceptance, or future development.  
+Users interact with the contracts at their own risk.
+
+Always verify contract addresses and source code on Etherscan before
+interacting.

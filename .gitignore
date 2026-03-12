@@ -1,0 +1,48 @@
+# Node modules
+node_modules/
+
+# Hardhat
+artifacts/
+cache/
+.openzeppelin/
+
+#Files for the website repository not for project repository
+security.txt
+SECURITY.txt
+
+# Environment variables
+.env
+
+atamo-release-key-secret-backup.asc
+atamo-release-key-revocation.asc
+*.log
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+
+# Typechain
+typechain/
+typechain-types/
+
+# Local deployments
+deployments/
+
+# solidity-coverage files
+/coverage
+/coverage.json
+
+# Hardhat Ignition default folder for deployments against a local node
+ignition/deployments/
+ignition/deployments/chain-31337
