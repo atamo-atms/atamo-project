@@ -148,6 +148,40 @@ The blockchain enforces this.
 
 ------------------------------------------------------------------------
 
+## Security Signals
+
+| Property | Value |
+|--------|------|
+| Governance Control | 2-of-3 Multisig (Safe) |
+| Execution Delay | Timelock (minimum 2 days) |
+| Upgrade Mechanism | UUPS Proxy |
+| Direct Admin Key | None |
+| Guardian Privileges | Disabled |
+| CI Verification | Automated compile & test on every commit |
+| Reproducible Builds | Documented |
+| Release Integrity | PGP signed releases |
+
+These signals summarize the key security properties of the ATAMO protocol and allow external reviewers to quickly understand the governance and upgrade protections enforced by the system.
+
+------------------------------------------------------------------------
+
+## Protocol Invariants
+
+The ATAMO protocol enforces several invariants that must always remain true.
+
+- The **token contract owner must always be the timelock**.
+- The **timelock owner must always be the ATAMO Custodian Safe multisig**.
+- **Minting can only occur through the timelock governance path**.
+- **Total supply must never exceed the defined maximum supply cap**.
+- **Upgrades must follow the multisig approval → timelock delay → execution process**.
+
+These invariants define the core safety guarantees of the protocol and are verified through the test suite and governance architecture.
+
+For the complete invariant specification see:  
+[`docs/PROTOCOL_INVARIANTS.md`](docs/PROTOCOL_INVARIANTS.md)
+
+------------------------------------------------------------------------
+
 ## Official Mainnet Addresses
 
 | Component | Address | Explorer |
@@ -277,6 +311,8 @@ Full documentation is available in the project docs directory.
 - **Risk Disclosures:** [`docs/RISK_DISCLOSURES.md`](docs/RISK_DISCLOSURES.md)
 - **Signer Compromise Emergency Playbook:** [`docs/SIGNER-COMPROMISE-PLAYBOOK.md`](docs/SIGNER-COMPROMISE-PLAYBOOK.md)
 - **Trust Verification Checklist:** [`docs/TRUST_VERIFICATION_CHECKLIST.md`](docs/TRUST_VERIFICATION_CHECKLIST.md)
+
+------------------------------------------------------------------------
 
 ## Transparency & Monitoring
 
