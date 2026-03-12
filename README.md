@@ -7,6 +7,8 @@
 ![Security](https://img.shields.io/badge/security-multisig%20%2B%20timelock-orange)
 ![Docs](https://img.shields.io/badge/docs-available-brightgreen)
 ![Status](https://img.shields.io/badge/status-mainnet%20ready-success)
+![CI](https://github.com/atamo-atms/atamo-project/actions/workflows/ci.yml/badge.svg)
+
 
 **A time-delayed, multisig-controlled ERC-20 token with auditable governance, release signing, and upgrade safety.**
 
