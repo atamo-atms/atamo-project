@@ -197,6 +197,45 @@ For the complete invariant specification see:
 
 Always verify the token proxy address on Etherscan before interacting with ATAMO.
 Never rely on token addresses shared on social media or unofficial websites.
+
+------------------------------------------------------------------------
+
+## Signed Contract Registry
+
+The official ATAMO contract addresses are also published in a signed
+machine-readable registry.
+
+Files:
+
+- `contracts.json` – canonical list of deployed contract addresses
+- `contracts.json.sha256` – SHA-256 checksum of the registry
+- `contracts.json.sha256.asc` – PGP signature of the checksum
+
+This allows anyone to verify the contract registry independently of GitHub.
+
+### Verify the registry
+
+Download the files:
+
+
+contracts.json
+contracts.json.sha256
+contracts.json.sha256.asc
+
+
+Then verify:
+
+gpg --verify contracts.json.sha256.asc contracts.json.sha256
+sha256sum -c contracts.json.sha256
+
+Expected result:
+
+Good signature
+contracts.json: OK
+
+This proves that the registry file has not been modified and was signed
+by the ATAMO release key.
+
 ------------------------------------------------------------------------
 
 ## Upgrade Safety
