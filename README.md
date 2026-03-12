@@ -14,6 +14,22 @@
 
 ------------------------------------------------------------------------
 
+## Quick Links
+
+| Resource | Link |
+|--------|------|
+| 🌐 Official Website | https://www.atamo-atms.org |
+| 📜 Contracts Page | https://www.atamo-atms.org/contracts.html |
+| 🔍 Verification Guide | https://www.atamo-atms.org/verify.html |
+| 📦 GitHub Repository | https://github.com/atamo-atms/atamo-project |
+| 📖 Documentation Index | docs/INDEX.md |
+| 🛡 Security Policy | SECURITY.md |
+| 🧪 Test Suite | TESTING.md |
+| 🔐 Release Verification | docs/RELEASE_SIGNING.md |
+| 📄 Deployment Record | docs/DEPLOYMENT.md |
+
+------------------------------------------------------------------------
+
 ## Overview
 
 ATAMO is an Ethereum mainnet token designed around one core rule:
@@ -29,6 +45,40 @@ changes — require:
 
 This makes ATAMO closer to governed infrastructure than a traditional
 admin-key token.
+
+------------------------------------------------------------------------
+
+## Security Guarantees
+
+ATAMO is designed to prevent unilateral control over the token.
+
+The protocol enforces the following guarantees:
+
+- **No private admin key** controls the token.
+- **All privileged actions require 2-of-3 multisig approval.**
+- **Every administrative action is delayed by a mandatory on-chain timelock.**
+- **Governance actions are publicly visible before execution.**
+- **Upgrades require the same multisig + timelock process.**
+- **The deployer has no special privileges after initialization.**
+
+These guarantees are enforced by the smart contract architecture itself and can be independently verified onchain.
+
+------------------------------------------------------------------------
+
+## Threat Model Summary
+
+| Threat | Mitigation |
+|------|-------------|
+| Admin key compromise | No single admin key exists. Privileged actions require **2‑of‑3 multisig approval** |
+| Rug pull via instant mint | Minting occurs only through the **timelock governance path** |
+| Silent contract upgrade | Upgrades require **multisig approval + timelock delay** |
+| Hidden governance changes | All governance emits **on‑chain events visible before execution** |
+| Immediate malicious actions | **Minimum 2‑day delay** before execution |
+| Single signer compromise | Multisig threshold prevents unilateral control |
+| Undetected governance activity | Operations visible through **timelock events and Safe queue** |
+
+
+For a full analysis see: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md)
 
 ------------------------------------------------------------------------
 
@@ -59,6 +109,12 @@ ATAMO does **not** grant ownership, equity, dividends, or legal claims.
 | Upgradeability | UUPS Proxy |
 | Admin Control | Multisig + Timelock |
 | Guardian | Disabled |
+
+------------------------------------------------------------------------
+
+## Governance Architecture Diagram
+
+![ATAMO Governance Architecture](architecture-diagram.svg)
 
 ------------------------------------------------------------------------
 
@@ -96,14 +152,19 @@ The blockchain enforces this.
 
 ## Official Mainnet Addresses
 
-- **ATAMO Custodian Safe:** `0xe3b72bdb899364ce86949746D31CCba5f384b949`
-- **Timelock proxy:** `0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e`
-- **Token proxy:** `0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82`
-- **Token implementation:** `0x8d7896bf6326cf1A17496136D13a3C8C916d07f9`
-- **Governance helper:** `0x90a8215E7c9a7993927C7e9f1De48808548ac491`
+| Component | Address | Explorer |
+|----------|---------|---------|
+| ATAMO Custodian Safe | `0xe3b72bdb899364ce86949746D31CCba5f384b949` | https://etherscan.io/address/0xe3b72bdb899364ce86949746D31CCba5f384b949 |
+| Timelock Proxy | `0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e` | https://etherscan.io/address/0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e |
+| Token Proxy (ATAMO) | `0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82` | https://etherscan.io/address/0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82 |
+| Token Implementation | `0x8d7896bf6326cf1A17496136D13a3C8C916d07f9` | https://etherscan.io/address/0x8d7896bf6326cf1A17496136D13a3C8C916d07f9 |
+| Governance Helper | `0x90a8215E7c9a7993927C7e9f1De48808548ac491` | https://etherscan.io/address/0x90a8215E7c9a7993927C7e9f1De48808548ac491 |
 
-> The official ATAMO token on mainnet is the proxy at `0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82`. The implementation contract is not the user-facing token.
+> The official ATAMO token on Ethereum mainnet is the **proxy contract** at  
+> `0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82`.
 
+Always verify the token proxy address on Etherscan before interacting with ATAMO.
+Never rely on token addresses shared on social media or unofficial websites.
 ------------------------------------------------------------------------
 
 ## Upgrade Safety
