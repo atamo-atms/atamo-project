@@ -37,7 +37,7 @@ We welcome:
   - Run the relevant upgrade validation command:
     - `npm run validate:token`
     - `npm run validate:timelock`
-- Run relevant tests in `tests/`
+- Run relevant tests in `test/`
 
 ------------------------------------------------------------------------
 
