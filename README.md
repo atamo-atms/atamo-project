@@ -112,24 +112,22 @@ ATAMO does **not** grant ownership, equity, dividends, or legal claims.
 
 ------------------------------------------------------------------------
 
-## Governance Architecture Diagram
+## Governance Architecture
 
-![ATAMO Governance Architecture](docs/architecture-diagram.svg)
+<p align="center">
+  <img src="docs/architecture-diagram.svg" alt="ATAMO Governance Architecture" width="700">
+</p>
 
-------------------------------------------------------------------------
+The ATAMO governance model enforces a strict control chain:
 
-## Security Architecture
+Safe Multisig → Timelock → Token Proxy → Implementation
 
-    ATAMO Custodian Safe (2 of 3)
-            │
-            ▼
-    Deliberation Period (Timelock Proxy)
-            │
-            ▼
-    ATAMO Token Proxy
-            │
-            ▼
-    Token Implementation
+- **ATAMO Custodian Safe** (2-of-3 multisig) approves governance actions.
+- **Timelock** enforces a mandatory deliberation period before execution.
+- **Token Proxy** is the user-facing ERC-20 contract.
+- **Implementation** contains the upgradeable logic.
+
+This architecture ensures that no single party can unilaterally mint, pause, or upgrade the token.
 
 ### What this means
 
