@@ -3,6 +3,23 @@ require("@nomicfoundation/hardhat-verify");
 require("@openzeppelin/hardhat-upgrades");
 require("@nomicfoundation/hardhat-toolbox");
 
+const {
+  MAINNET_RPC_URL,
+  PRIVATE_KEY,
+  ETHERSCAN_API_KEY,
+} = process.env;
+
+const networks = {};
+
+if (MAINNET_RPC_URL && PRIVATE_KEY) {
+  networks.mainnet = {
+    url: MAINNET_RPC_URL,
+    accounts: [PRIVATE_KEY],
+    chainId: 1,
+  };
+}
+
+/** @type import("hardhat/config").HardhatUserConfig */
 module.exports = {
   solidity: {
     version: "0.8.22",
@@ -14,15 +31,11 @@ module.exports = {
     },
   },
 
-  networks: {
-  mainnet: {
-    url: process.env.MAINNET_RPC_URL,
-    accounts: [process.env.PRIVATE_KEY],
-    chainId: 1,
-  },
-},
+  networks,
 
-  etherscan: {
-    apiKey: process.env.ETHERSCAN_API_KEY,
-  },
+  etherscan: ETHERSCAN_API_KEY
+    ? {
+        apiKey: ETHERSCAN_API_KEY,
+      }
+    : undefined,
 };
