@@ -20,7 +20,10 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
+      - name: Verify package-lock integrity
+        run: npm ci --ignore-scripts
+        
+      - name: Install dependencies (safe)
         run: npm ci
 
       - name: Compile contracts
