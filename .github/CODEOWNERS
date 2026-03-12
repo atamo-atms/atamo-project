@@ -1,0 +1,24 @@
+# ATAMO Protocol Code Owners
+
+# Smart contracts
+/contracts/    @atamo-atms
+
+# Deployment scripts
+/scripts/      @atamo-atms
+
+# Tests
+/tests/        @atamo-atms
+
+# Documentation
+/docs/         @atamo-atms
+
+# Deployment templates
+/templates/    @atamo-atms
+
+# Build configuration
+package.json        @atamo-atms
+package-lock.json   @atamo-atms
+hardhat.config.js   @atamo-atms
+
+# Security policy
+SECURITY.md         @atamo-atms
