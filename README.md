@@ -218,9 +218,9 @@ This allows anyone to verify the contract registry independently of GitHub.
 Download the files:
 
 
-contracts.json
-contracts.json.sha256
-contracts.json.sha256.asc
+- [`contracts.json`](https://raw.githubusercontent.com/atamo-atms/atamo-project/main/contracts.json)
+- [`contracts.json.sha256`](https://raw.githubusercontent.com/atamo-atms/atamo-project/main/contracts.json.sha256)
+- [`contracts.json.sha256.asc`](https://raw.githubusercontent.com/atamo-atms/atamo-project/main/contracts.json.sha256.asc)
 
 
 Then verify:
