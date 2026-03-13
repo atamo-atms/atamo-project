@@ -29,11 +29,11 @@
 | 📜 Contracts Page | https://www.atamo-atms.org/contracts.html |
 | 🔍 Verification Guide | https://www.atamo-atms.org/verify.html |
 | 📦 GitHub Repository | https://github.com/atamo-atms/atamo-project |
-| 📖 Documentation Index | https://github.com/atamo-atms/atamo-project/docs/INDEX.md |
-| 🛡 Security Policy | https://github.com/atamo-atms/atamo-project/SECURITY.md |
-| 🧪 Test Suite | https://github.com/atamo-atms/atamo-project/TESTING.md |
-| 🔐 Release Verification | https://github.com/atamo-atms/atamo-project/docs/RELEASE_SIGNING.md |
-| 📄 Deployment Record | https://github.com/atamo-atms/atamo-project/docs/DEPLOYMENT.md |
+| 📖 Documentation Index | https://github.com/atamo-atms/atamo-project/blob/main/docs/INDEX.md |
+| 🛡 Security Policy | https://github.com/atamo-atms/atamo-project/blob/main/SECURITY.md |
+| 🧪 Test Suite | https://github.com/atamo-atms/atamo-project/blob/main/TESTING.md |
+| 🔐 Release Verification | https://github.com/atamo-atms/atamo-project/blob/main/docs/RELEASE_SIGNING.md |
+| 📄 Deployment Record | https://github.com/atamo-atms/atamo-project/blob/main/docs/DEPLOYMENT.md |
 
 ------------------------------------------------------------------------
 
