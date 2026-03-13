@@ -1,0 +1,65 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<style>
+.title { font: bold 26px Arial, sans-serif; fill: #222; }
+.label { font: 14px Arial, sans-serif; fill: #333; }
+.box { fill: #ffffff; stroke: #333; stroke-width: 2; rx: 10; ry: 10; }
+.arrow { stroke: #333; stroke-width: 2; marker-end: url(#arrow); }
+.note { font: 13px Arial, sans-serif; fill: #444; }
+.governance { fill: #fff7df; }
+.timelock { fill: #eef6ff; }
+.token { fill: #eafaf1; }
+.helper { fill: #f4f4f4; }
+</style>
+
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5"
+        markerWidth="6" markerHeight="6"
+        orient="auto-start-reverse">
+  <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+</marker>
+</defs>
+
+<text x="450" y="40" text-anchor="middle" class="title">Upgrade Governance Flow</text>
+
+<!-- Safe proposal -->
+<rect x="350" y="70" width="200" height="60" class="box governance"/>
+<text x="450" y="100" text-anchor="middle" class="label">Safe Multisig</text>
+<text x="450" y="118" text-anchor="middle" class="label">2-of-3 Signer Approval</text>
+
+<!-- Governance Helper -->
+<rect x="70" y="70" width="200" height="60" class="box helper"/>
+<text x="170" y="100" text-anchor="middle" class="label">SecureTokenGovernance</text>
+<text x="170" y="118" text-anchor="middle" class="label">Proposal Helper / Registry</text>
+
+<!-- Schedule -->
+<rect x="350" y="170" width="200" height="60" class="box timelock"/>
+<text x="450" y="200" text-anchor="middle" class="label">Timelock Scheduling</text>
+<text x="450" y="218" text-anchor="middle" class="label">schedule() / execute()</text>
+
+<!-- Delay -->
+<rect x="350" y="270" width="200" height="60" class="box timelock"/>
+<text x="450" y="300" text-anchor="middle" class="label">Mandatory Delay</text>
+<text x="450" y="318" text-anchor="middle" class="label">48 Hour Deliberation</text>
+
+<!-- Execute -->
+<rect x="350" y="370" width="200" height="60" class="box token"/>
+<text x="450" y="400" text-anchor="middle" class="label">Execute Operation</text>
+<text x="450" y="418" text-anchor="middle" class="label">upgradeTo / upgradeToAndCall</text>
+
+<!-- Arrows -->
+<line x1="450" y1="130" x2="450" y2="170" class="arrow"/>
+<line x1="450" y1="230" x2="450" y2="270" class="arrow"/>
+<line x1="450" y1="330" x2="450" y2="370" class="arrow"/>
+
+<!-- Helper arrow -->
+<line x1="350" y1="100" x2="270" y2="100" class="arrow"/>
+<line x1="170" y1="130" x2="350" y2="190" stroke="#333" stroke-width="2" stroke-dasharray="4,4"/>
+
+<!-- Notes -->
+<text x="620" y="105" class="note">Governance proposal must reach threshold</text>
+<text x="620" y="205" class="note">Operation becomes publicly visible onchain</text>
+<text x="620" y="305" class="note">Users can monitor and react during delay</text>
+<text x="620" y="405" class="note">Upgrade executed through timelock authority</text>
+
+</svg>
