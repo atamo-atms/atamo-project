@@ -201,7 +201,7 @@ enforces secure governance on Ethereum.
 ### Governance Architecture
 
 <p align="center">
-  <img src="docs/architecture-diagram.svg" alt="ATAMO Governance Architecture" width="700">
+  <img src="docs/architecture_diagram.svg" alt="ATAMO Governance Architecture" width="700">
 </p>
 
 The governance control chain of the ATAMO protocol is:
@@ -229,7 +229,7 @@ Safe Multisig → Timelock Proxy → Token Proxy → Token Implementation
 ### Upgrade Governance Flow
 
 <p align="center">
-  <img src="docs/upgrade-flow-diagram.svg" alt="ATAMO Upgrade Governance Flow" width="700">
+  <img src="docs/upgrade_flow_diagram.svg" alt="ATAMO Upgrade Governance Flow" width="700">
 </p>
 
 All protocol upgrades follow a transparent multi-step process:
@@ -258,7 +258,7 @@ This mechanism prevents immediate or hidden contract upgrades.
 ### Authority Boundaries
 
 <p align="center">
-  <img src="docs/authority-boundaries-diagram.svg" alt="ATAMO Authority Boundaries" width="750">
+  <img src="docs/authority_boundaries_diagram.svg" alt="ATAMO Authority Boundaries" width="750">
 </p>
 
 The protocol separates authority into distinct layers:
@@ -517,7 +517,7 @@ Detailed reproducible build instructions:
 Production control chain:
 
 <p align="center">
-  <img src="docs/upgrade-flow-diagram.svg" alt="ATAMO Upgrade Governance Flow" width="700">
+  <img src="docs/upgrade_flow_diagram.svg" alt="ATAMO Upgrade Governance Flow" width="700">
 </p>
 
 - **ATAMO Custodian Safe:** `0xe3b72bdb899364ce86949746D31CCba5f384b949`
