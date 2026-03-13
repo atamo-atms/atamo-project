@@ -9,15 +9,49 @@
 ![Timelock](https://img.shields.io/badge/timelock-48h-orange)
 ![Upgradeability](https://img.shields.io/badge/proxy-UUPS-yellow)
 ![Build](https://img.shields.io/badge/build-reproducible-brightgreen)
+![Deterministic](https://img.shields.io/badge/build-deterministic-brightgreen)
 ![Releases](https://img.shields.io/badge/releases-PGP%20signed-brightgreen)
 
 ![Security](https://img.shields.io/badge/security-multisig%20%2B%20timelock-orange)
 ![Docs](https://img.shields.io/badge/docs-available-brightgreen)
 ![Status](https://img.shields.io/badge/status-mainnet%20ready-success)
-![CI](https://github.com/atamo-atms/atamo-project/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/atamo-atms/atamo-project/actions/workflows/ci.yml/badge.svg?branch=main)
+![PGP](https://img.shields.io/badge/PGP-release%20signed-brightgreen)
+
 
 
 **A time-delayed, multisig-controlled ERC-20 token with auditable governance, release signing, and upgrade safety.**
+
+------------------------------------------------------------------------
+
+## Table of Contents
+
+Quick Links
+Overview
+Trust Model
+Security Guarantees
+Threat Model Summary
+What Users Can Do
+Key Properties
+System Architecture
+Protocol Contract Scope
+Security Signals
+Protocol Invariants
+Official Mainnet Addresses
+Signed Contract Registry
+Quick Verification (30 seconds)
+Signed Release Manifest
+Deterministic Build Proof
+Upgrade Safety
+Public Verification (No Trust Required)
+Audit Status
+Documentation
+Transparency & Monitoring
+Responsible Disclosure
+Security Key
+Official Links
+Repository Structure
+Disclaimer
 
 ------------------------------------------------------------------------
 
@@ -52,6 +86,31 @@ changes — require:
 
 This makes ATAMO closer to governed infrastructure than a traditional
 admin-key token.
+
+------------------------------------------------------------------------
+
+## Trust Model
+
+ATAMO minimizes trust assumptions through enforced on-chain governance.
+
+Users interacting with the token rely only on the following guarantees:
+
+- The **Ethereum blockchain** executes the contracts deterministically.
+- The **Timelock contract** enforces the mandatory governance delay.
+- The **ATAMO Custodian Safe multisig** requires 2-of-3 signer approval for privileged actions.
+
+No single actor can unilaterally:
+
+- mint tokens
+- pause transfers
+- upgrade the contract
+- change governance parameters
+
+All administrative actions must pass through the enforced governance pipeline:
+
+Safe Multisig → Timelock → Token Proxy → Implementation
+
+This design ensures that governance actions are publicly visible onchain before execution.
 
 ------------------------------------------------------------------------
 
@@ -91,7 +150,9 @@ For a full analysis see: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md)
 
 ## What Users Can Do
 
-ATAMO behaves as a standard ERC-20 token. Users can:
+ATAMO behaves as a standard ERC-20 token and is fully compatible with wallets, exchanges, and smart contracts supporting the ERC-20 interface.
+
+Users can:
 
 - Hold ATAMO in any Ethereum wallet
 - Transfer ATAMO between addresses
@@ -119,41 +180,121 @@ ATAMO does **not** grant ownership, equity, dividends, or legal claims.
 
 ------------------------------------------------------------------------
 
-## Governance Architecture
+## System Architecture
+
+The ATAMO protocol uses a layered governance architecture designed to
+eliminate unilateral administrative control.
+
+Three diagrams illustrate the system from different perspectives:
+
+| Diagram | Purpose |
+|-------|---------|
+| **Governance Architecture** | Shows the control chain of the protocol |
+| **Upgrade Governance Flow** | Explains how governance actions are scheduled and executed |
+| **Authority Boundaries** | Illustrates the separation between users, governance, and token logic |
+
+Together these diagrams provide a complete view of how the ATAMO protocol
+enforces secure governance on Ethereum.
+
+------------------------------------------------------------------------
+
+### Governance Architecture
 
 <p align="center">
   <img src="docs/architecture-diagram.svg" alt="ATAMO Governance Architecture" width="700">
 </p>
 
-The ATAMO governance model enforces a strict control chain:
+The governance control chain of the ATAMO protocol is:
 
-Safe Multisig → Timelock → Token Proxy → Implementation
 
-- **ATAMO Custodian Safe** (2-of-3 multisig) approves governance actions.
-- **Timelock** enforces a mandatory deliberation period before execution.
-- **Token Proxy** is the user-facing ERC-20 contract.
-- **Implementation** contains the upgradeable logic.
+Safe Multisig → Timelock Proxy → Token Proxy → Token Implementation
 
-This architecture ensures that no single party can unilaterally mint, pause, or upgrade the token.
 
-### What this means
+**ATAMO Custodian Safe**
+- 2-of-3 multisig governance authority
+- approves protocol actions
 
-No wallet — including the deployer — can directly:
+**Timelock**
+- enforces a mandatory **48-hour deliberation period**
+- ensures governance actions are visible before execution
 
-- mint tokens
-- pause transfers
-- upgrade the contract
+**Token Proxy**
+- user-facing ERC-20 contract
 
-Every privileged action must be:
-
-1. Proposed  
-2. Scheduled  
-3. Wait a minimum of **2 days**  
-4. Executed onchain
-
-The blockchain enforces this.
+**Token Implementation**
+- upgradeable logic controlled through governance
 
 ------------------------------------------------------------------------
+
+### Upgrade Governance Flow
+
+<p align="center">
+  <img src="docs/upgrade-flow-diagram.svg" alt="ATAMO Upgrade Governance Flow" width="700">
+</p>
+
+All protocol upgrades follow a transparent multi-step process:
+
+1. **Safe Multisig Approval**  
+   Governance proposal approved by the multisig signers.
+
+2. **Timelock Scheduling**  
+   The approved operation is queued in the timelock contract.
+
+3. **Mandatory Delay**  
+   A minimum **48-hour delay** allows public review.
+
+4. **Execution**  
+   The timelock executes the scheduled operation, such as:
+
+
+upgradeTo(...)
+upgradeToAndCall(...)
+
+
+This mechanism prevents immediate or hidden contract upgrades.
+
+------------------------------------------------------------------------
+
+### Authority Boundaries
+
+<p align="center">
+  <img src="docs/authority-boundaries-diagram.svg" alt="ATAMO Authority Boundaries" width="750">
+</p>
+
+The protocol separates authority into distinct layers:
+
+| Layer | Responsibility |
+|------|----------------|
+| **Users** | Interact with the token through wallets and applications |
+| **Governance Control** | Multisig signers approve governance actions |
+| **Governance Enforcement** | Timelock enforces execution delays |
+| **Token Logic** | Upgradeable ERC-20 contract implementation |
+
+This separation ensures that no single actor can directly control token
+supply, upgrades, or protocol configuration.
+
+------------------------------------------------------------------------
+
+## Protocol Contract Scope
+
+The ATAMO protocol consists of the following core contracts:
+
+| Contract | Purpose |
+|--------|---------|
+| `SecureToken.sol` | ERC-20 token implementation with governance hooks |
+| `Timelock.sol` | Deliberation period enforcement contract |
+| `SecureTokenGovernance.sol` | Governance interaction helper |
+
+The production system is deployed using the following proxy architecture:
+
+Safe Multisig → Timelock Proxy → Token Proxy → Implementation
+
+Only these contracts define the ATAMO protocol behavior.
+
+Auxiliary scripts, deployment tools, and monitoring utilities are not part of the protocol logic.
+
+------------------------------------------------------------------------
+
 
 ## Security Signals
 
@@ -318,11 +459,21 @@ of the protocol source code and configuration.
 
 ## Deterministic Build Proof
 
-The ATAMO contracts can be compiled deterministically to reproduce the
-exact bytecode deployed on Ethereum mainnet.
+### Reproducibility Guarantee
 
-This allows anyone to verify that the deployed contracts match the
-source code in this repository.
+The ATAMO repository uses deterministic builds with locked dependencies.
+
+Anyone compiling the repository from a clean environment using:
+
+```bash
+npm ci
+npx hardhat compile
+```
+
+should obtain bytecode identical to the deployed contracts.
+
+This allows independent verification that the deployed contracts match the source code published in this repository.
+
 
 ### Reproduce the build
 
@@ -364,6 +515,10 @@ Detailed reproducible build instructions:
 ## Upgrade Safety
 
 Production control chain:
+
+<p align="center">
+  <img src="docs/upgrade-flow-diagram.svg" alt="ATAMO Upgrade Governance Flow" width="700">
+</p>
 
 - **ATAMO Custodian Safe:** `0xe3b72bdb899364ce86949746D31CCba5f384b949`
 - **Timelock proxy:** `0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e`
@@ -460,7 +615,6 @@ Full documentation is available in the project docs directory.
 - **Contract Authenticity Statement Guide:** [`docs/CONTRACT_AUTHENTICITY_AND_DEPLOYMENT_STATEMENT.md`](docs/CONTRACT_AUTHENTICITY_AND_DEPLOYMENT_STATEMENT.md)
 - **PGP Key & Signing Workflow:** [`docs/PGP_KEY_AND_SIGNING_STEP_BY_STEP.md`](docs/PGP_KEY_AND_SIGNING_STEP_BY_STEP.md)
 - **Release Signing Workflow:** [`docs/RELEASE_SIGNING.md`](docs/RELEASE_SIGNING.md)
-- **Reproducible Builds:** [`docs/REPRODUCIBLE_BUILD.md`](docs/REPRODUCIBLE_BUILD.md)
 
 ### Security
 
@@ -490,13 +644,12 @@ Operators and users are encouraged to monitor:
 Monitoring documentation:
 
 - **Monitoring Guide:** [`docs/MONITORING.md`](docs/MONITORING.md)
-- **Signer Runbook:** [`docs/RUNBOOK.md`](docs/RUNBOOK.md)
 
 Recommended monitoring targets:
 
-- Timelock `OperationScheduled`
-- Timelock `OperationExecuted`
-- Timelock `OperationCancelled`
+- Timelock `CallScheduled`
+- Timelock `CallExecuted`
+- Timelock `Cancelled`
 - Token `Transfer` (mint events from `0x0`)
 - Token `Upgraded`
 
@@ -521,7 +674,6 @@ This transparency allows external observers to detect governance actions before 
 
 - **Build Guide:** [`docs/BUILD.md`](docs/BUILD.md)
 - **Reproducible Builds:** [`docs/REPRODUCIBLE_BUILD.md`](docs/REPRODUCIBLE_BUILD.md)
-- **Monitoring Guide:** [`docs/MONITORING.md`](docs/MONITORING.md)
 - **Testing Guide:** [`TESTING.md`](TESTING.md)
 
 ------------------------------------------------------------------------
@@ -608,14 +760,22 @@ This key is used to sign:
       Timelock.sol
       SecureToken.sol
       SecureTokenGovernance.sol
+      test/
+        DummyTarget.sol
+
+    releases/
+      manifest-2026-03-12.txt
+      manifest-2026-03-12.txt.sha256
+      manifest-2026-03-12.txt.sha256.asc
 
     scripts/
-      deployTimelock.js
-      deployToken.js
       deployGovernance.js
-      validateUpgradeToken.js
-      validateUpgradeTimelock.js
+      deployToken.js
       sign-release-example.sh
+      validateUpgradeToken.js
+      deployTimelock.js
+      monitorTimelock.js
+      validateUpgradeTimelock.js
       verify-release-example.sh
 
     docs/
@@ -626,6 +786,18 @@ This key is used to sign:
       deployment-manifest.json
       deployment-records-full.json
       release-checksums.sha256.example
+
+    test/
+      governance.test.js
+      timelock.permissions.test.js
+      token.permissions.test.js
+      timelock.advanced.test.js
+      timelock.test.js
+      token.test.js
+      timelock.flow.test.js
+      token.cap.test.js
+      token.upgrade.test.js
+
 
 ------------------------------------------------------------------------
 
