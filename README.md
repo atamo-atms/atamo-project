@@ -4,6 +4,13 @@
 ![Solidity](https://img.shields.io/badge/solidity-0.8.22-blue)
 ![Network](https://img.shields.io/badge/network-Ethereum%20Mainnet-black)
 ![Standard](https://img.shields.io/badge/token-ERC--20-green)
+
+![Governance](https://img.shields.io/badge/governance-multisig%202%2F3-orange)
+![Timelock](https://img.shields.io/badge/timelock-48h-orange)
+![Upgradeability](https://img.shields.io/badge/proxy-UUPS-yellow)
+![Build](https://img.shields.io/badge/build-reproducible-brightgreen)
+![Releases](https://img.shields.io/badge/releases-PGP%20signed-brightgreen)
+
 ![Security](https://img.shields.io/badge/security-multisig%20%2B%20timelock-orange)
 ![Docs](https://img.shields.io/badge/docs-available-brightgreen)
 ![Status](https://img.shields.io/badge/status-mainnet%20ready-success)
@@ -213,28 +220,144 @@ Files:
 
 This allows anyone to verify the contract registry independently of GitHub.
 
-### Verify the registry
+------------------------------------------------------------------------
 
-Download the files:
+## Quick Verification (30 seconds)
 
+### Method 1 — One-line verification
 
-- [`contracts.json`](https://raw.githubusercontent.com/atamo-atms/atamo-project/main/contracts.json)
-- [`contracts.json.sha256`](https://raw.githubusercontent.com/atamo-atms/atamo-project/main/contracts.json.sha256)
-- [`contracts.json.sha256.asc`](https://raw.githubusercontent.com/atamo-atms/atamo-project/main/contracts.json.sha256.asc)
+Advanced users can verify the signed contract registry with a single command:
 
-
-Then verify:
-
-gpg --verify contracts.json.sha256.asc contracts.json.sha256
+```bash
+wget -q https://raw.githubusercontent.com/atamo-atms/atamo-project/main/contracts.json && \
+wget -q https://raw.githubusercontent.com/atamo-atms/atamo-project/main/contracts.json.sha256 && \
+wget -q https://raw.githubusercontent.com/atamo-atms/atamo-project/main/contracts.json.sha256.asc && \
+gpg --verify contracts.json.sha256.asc contracts.json.sha256 && \
 sha256sum -c contracts.json.sha256
+```
 
 Expected result:
 
+```
 Good signature
 contracts.json: OK
+```
 
-This proves that the registry file has not been modified and was signed
-by the ATAMO release key.
+---
+
+### Method 2 — Step-by-step verification
+
+Download the files:
+
+```bash
+wget https://raw.githubusercontent.com/atamo-atms/atamo-project/main/contracts.json
+wget https://raw.githubusercontent.com/atamo-atms/atamo-project/main/contracts.json.sha256
+wget https://raw.githubusercontent.com/atamo-atms/atamo-project/main/contracts.json.sha256.asc
+```
+
+Verify the signature and checksum:
+
+```bash
+gpg --verify contracts.json.sha256.asc contracts.json.sha256
+sha256sum -c contracts.json.sha256
+```
+
+Inspect the registry:
+
+```bash
+cat contracts.json
+```
+
+This file contains the authoritative list of ATAMO production contract addresses.
+
+------------------------------------------------------------------------
+
+## Signed Release Manifest
+
+ATAMO publishes cryptographically signed release manifests that allow
+anyone to verify the exact repository state associated with a deployment.
+
+Release manifests are stored in the `releases/` directory.
+
+Each manifest contains SHA-256 hashes of the security-critical files
+that define the protocol and its deployment configuration.
+
+Example release files:
+
+```
+releases/manifest-2026-03-12.txt
+releases/manifest-2026-03-12.txt.sha256
+releases/manifest-2026-03-12.txt.sha256.asc
+```
+
+### Verify the release manifest
+
+```bash
+gpg --verify releases/manifest-2026-03-12.txt.sha256.asc releases/manifest-2026-03-12.txt.sha256
+sha256sum -c releases/manifest-2026-03-12.txt.sha256
+```
+
+Expected result:
+
+```
+Good signature
+releases/manifest-2026-03-12.txt: OK
+```
+
+### Inspect the manifest
+
+```bash
+cat releases/manifest-2026-03-12.txt
+```
+
+This file lists the SHA-256 hashes of the critical repository files
+used for the ATAMO mainnet deployment, allowing independent verification
+of the protocol source code and configuration.
+
+------------------------------------------------------------------------
+
+## Deterministic Build Proof
+
+The ATAMO contracts can be compiled deterministically to reproduce the
+exact bytecode deployed on Ethereum mainnet.
+
+This allows anyone to verify that the deployed contracts match the
+source code in this repository.
+
+### Reproduce the build
+
+From a clean environment:
+
+```bash
+git clone https://github.com/atamo-atms/atamo-project.git
+cd atamo-project
+npm ci
+npx hardhat compile
+```
+
+### Compare deployed bytecode
+
+Token proxy:
+```
+0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82
+```
+
+Token implementation:
+```
+0x8d7896bf6326cf1A17496136D13a3C8C916d07f9
+```
+
+Timelock proxy:
+```
+0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e
+```
+
+You can compare the compiled bytecode against the deployed bytecode
+visible on Etherscan.
+
+Detailed reproducible build instructions:
+
+`docs/REPRODUCIBLE_BUILD.md`
 
 ------------------------------------------------------------------------
 
@@ -424,6 +547,51 @@ For full disclosure policy see:
 
 Responsible disclosure allows issues to be fixed before they can be
 exploited.
+
+------------------------------------------------------------------------
+
+## Security Key
+
+ATAMO releases and manifests are signed using the ATAMO release PGP key.
+
+**PGP Key Fingerprint**
+
+```
+05E5 39A2 05D1 33DE 4446  0BD6 3311 09D8 AFF8 B090
+```
+
+**Public Key**
+
+The public key is included in this repository:
+
+```
+atamo-release-key-public.asc
+```
+
+It can also be downloaded directly:
+
+https://raw.githubusercontent.com/atamo-atms/atamo-project/main/atamo-release-key-public.asc
+
+### Import the key
+
+```bash
+gpg --import atamo-release-key-public.asc
+```
+
+### Verify the fingerprint
+
+```bash
+gpg --fingerprint
+```
+
+Ensure the fingerprint matches the value listed above before trusting any
+signed release artifacts.
+
+This key is used to sign:
+
+- release manifests
+- contract registries
+- deployment authenticity statements
 
 ------------------------------------------------------------------------
 
