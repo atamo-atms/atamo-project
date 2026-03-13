@@ -1,129 +1,6 @@
-# Monitoring
+# Timelock Monitoring
 
-## Overview
-
-This document describes the monitoring model for the ATAMO timelock-controlled system on Ethereum mainnet.
-
-The monitoring objective is to make governance-sensitive actions visible before execution, preserve a durable local audit trail, and improve upgrade review by inspecting candidate implementation contracts during the timelock delay.
-
-The monitor is designed to detect and record:
-
-- operation scheduling through the timelock
-- operation execution through the timelock
-- operation cancellation through the timelock
-- high-risk governance actions
-- nested initializer calldata inside `upgradeToAndCall`
-- suspicious implementation bytecode conditions
-- websocket disconnects and reconnect attempts
-
-## Monitored Contract
-
-### Timelock Proxy
-
-`0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e`
-
-## Known System Addresses
-
-- ATAMO Token Proxy: `0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82`
-- ATAMO Token Implementation: `0x8d7896bf6326cf1A17496136D13a3C8C916d07f9`
-- Timelock Proxy: `0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e`
-- Timelock Implementation: `0xaa6aC50f21fFA895C0F1e5446E41f34Bb3c7FE5c`
-- Governance Helper: `0x90a8215E7c9a7993927C7e9f1De48808548ac491`
-- ATAMO Custodian Safe: `0xe3b72bdb899364ce86949746D31CCba5f384b949`
-
-## Threat Model
-
-The monitor reduces the risk that a governance-sensitive action proceeds unnoticed.
-
-Examples include:
-
-- a malicious or mistaken token upgrade
-- unexpected minting authority use
-- pause or unpause operations outside expected procedure
-- timelock parameter changes
-- guardian changes
-- ownership transfer attempts
-- scheduling an upgrade to an address with no runtime code
-- scheduling an upgrade to unknown bytecode
-- scheduling an upgrade whose bytecode later changes before execution
-- use of nested `upgradeToAndCall` data to hide privileged initialization
-
-The monitor is an observability and alerting control. It does not block transactions and does not replace formal review, signer discipline, or release verification.
-
-## Features
-
-### Real-time timelock event listening
-
-The monitor connects to an Ethereum mainnet websocket endpoint and listens for:
-
-- `OperationScheduled`
-- `OperationExecuted`
-- `OperationCancelled`
-
-### Historical scan on startup
-
-On startup, the monitor scans recent historical timelock events before entering live listening mode.
-
-This reduces blind spots after restarts or temporary outages.
-
-### High-risk alert mode
-
-Sensitive targets and sensitive functions are elevated to a high-risk alert.
-
-Examples include:
-
-- `upgradeTo(address)`
-- `upgradeToAndCall(address,bytes)`
-- `changeAdmin(address)`
-- `transferOwnership(address)`
-- `setMinDelay(uint256)`
-- `setGracePeriod(uint256)`
-- `setGuardian(address)`
-- `mint(address,uint256)`
-
-### Full calldata decoding
-
-Where ABI fragments are available, the monitor decodes calldata into human-readable function signatures and arguments.
-
-### Nested `upgradeToAndCall` decoding
-
-If an upgrade includes inner initialization bytes, the monitor attempts to decode the nested call separately.
-
-This helps reveal privileged configuration hidden inside `bytes data`.
-
-### Implementation integrity review
-
-For upgrade operations, the monitor inspects the candidate implementation address and records:
-
-- whether runtime code exists
-- runtime byte length
-- runtime code hash
-- implementation risk flags
-- whether the code hash changed between scheduling and execution
-
-This is the most important upgrade-specific control in the monitor.
-
-### Persistent logging
-
-The monitor writes:
-
-- text logs to `logs/timelock-monitor.log`
-- JSON Lines logs to `logs/timelock-monitor.jsonl`
-- local state snapshots to `logs/timelock-monitor-state.json`
-
-## Repository Placement
-
-Recommended file placement:
-
-```text
-scripts/monitorTimelock.js
-```
-
-Recommended documentation placement:
-
-```text
-docs/MONITORING.md
-```
+This watcher monitors the timelock in real time over WebSocket RPC, scans past events at startup, decodes governance calldata into a human-readable explanation, logs both plain text and JSONL, and automatically reconnects with failover to a second endpoint.
 
 ## Environment Configuration
 
@@ -132,128 +9,118 @@ Create or update `.env` in the project root.
 Minimum required value:
 
 ```env
-MAINNET_RPC_URL=wss://YOUR_MAINNET_WEBSOCKET_ENDPOINT
+MAINNET_RPC_MONITORING_URL=wss://ethereum-rpc.publicnode.com
 ```
 
-Optional values:
+Recommended production configuration:
 
 ```env
-TIMELOCK_MONITOR_FROM_BLOCK=0
-TIMELOCK_STARTUP_SCAN_BLOCKS=10000
-TIMELOCK_RECONNECT_DELAY_MS=5000
-TIMELOCK_HIGH_RISK_ALERTS=true
-TIMELOCK_IMPLEMENTATION_CHECKS=true
+TIMELOCK_ADDRESS=0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e
+MAINNET_RPC_MONITORING_URL=wss://ethereum-rpc.publicnode.com
+MAINNET_RPC_MONITORING_URL_2=wss://rpc.ankr.com/eth
+HIGH_RISK_ALERT_MODE=true
+PAST_SCAN_BLOCKS=50000
+HEALTHCHECK_INTERVAL_MS=30000
+RECONNECT_DELAY_MS=5000
+MONITORING_LOG_DIR=monitoring-logs
 ```
 
-### RPC requirement
+Notes:
 
-The monitor uses `ethers.WebSocketProvider`, so the endpoint must begin with `wss://`.
+- `MAINNET_RPC_MONITORING_URL` is the primary WebSocket endpoint used by the monitoring process.
+- `MAINNET_RPC_MONITORING_URL_2` is the secondary WebSocket endpoint used automatically during reconnect or failover.
+- `HIGH_RISK_ALERT_MODE=true` upgrades important admin, upgrade, role, treasury, rescue, mint, and timelock-delay actions into stronger alerts.
+- `PAST_SCAN_BLOCKS` controls how far back the startup scan goes.
+- `HEALTHCHECK_INTERVAL_MS` controls the connection health probe frequency.
+- `RECONNECT_DELAY_MS` controls the reconnect delay after failures.
+- `MONITORING_LOG_DIR` controls where text and JSONL monitoring logs are written.
 
-## Running the Monitor
+## What this watcher does
 
-From the project root:
+- Watches the timelock address over WebSocket for live events.
+- Scans historical logs on startup to avoid blind spots after downtime or restarts.
+- Decodes `CallScheduled` and `CallExecuted` calldata into function names, selectors, signatures, and arguments.
+- Detects nested `upgradeToAndCall(..., bytes data)` payloads and tries to decode the inner initializer call too.
+- Raises stronger alerts for dangerous governance actions before they execute.
+- Writes a human-readable log file and a structured JSONL log file for automation pipelines.
+- Automatically reconnects and rotates to the secondary RPC if the active endpoint dies.
+
+## High-risk actions detected
+
+The watcher marks these as high or critical when `HIGH_RISK_ALERT_MODE=true`:
+
+- `upgradeTo(...)`
+- `upgradeToAndCall(...)`
+- `changeAdmin(...)`
+- `transferOwnership(...)`
+- `acceptOwnership()`
+- `setPendingAdmin(...)`
+- `grantRole(...)`
+- `revokeRole(...)`
+- `updateDelay(...)`
+- `mint(...)`
+- `burn(...)`
+- `rescueTokens(...)`
+- `rescueETH(...)`
+- Nested initializer/admin calls inside `upgradeToAndCall`
+
+This gives you an early warning before the queued governance action becomes executable.
+
+## File placement
+
+Recommended path:
+
+```text
+scripts/monitorTimelock.js
+```
+
+Then keep this document at:
+
+```text
+docs/MONITORING.md
+```
+
+## Run
+
+From project root:
 
 ```bash
 node scripts/monitorTimelock.js
 ```
 
-Recommended `package.json` script:
+## Output files
 
-```json
-{
-  "scripts": {
-    "monitor:timelock": "node scripts/monitorTimelock.js"
-  }
-}
+By default the watcher writes:
+
+```text
+monitoring-logs/monitorTimelock.log
+monitoring-logs/monitorTimelock.jsonl
 ```
 
-Then run:
+Use the text log for fast human review and the JSONL log for SIEM, grep, jq, or alert pipelines.
 
-```bash
-npm run monitor:timelock
-```
+## Typical alert meaning
 
-## Operator Procedure
+When a dangerous governance action is scheduled, the watcher prints:
 
-### Startup procedure
-
-1. Start the monitor.
-2. Confirm the printed owner, `minDelay`, and `gracePeriod` values.
-3. Review the historical scan output.
-4. Confirm the monitor enters live listening mode.
-5. Keep the process running on a stable machine or server.
-
-### Upgrade review procedure
-
-When a scheduled operation is an upgrade:
-
-1. Confirm the target contract is expected.
-2. Confirm the decoded function is `upgradeTo` or `upgradeToAndCall`.
-3. Record the candidate implementation address.
-4. Review implementation assessment output:
-   - code present or not
-   - byte length
-   - runtime code hash
-   - implementation risk flags
-5. If nested calldata exists, review the nested call carefully.
-6. Compare the candidate implementation against the reviewed release artifact.
-7. Before execution, verify the implementation hash has not changed.
-
-### Immediate escalation conditions
-
-Treat an event as urgent if any of the following appears:
-
-- `implementation_missing_code`
-- `implementation_changed_since_schedule`
-- `implementation_unknown_hash`
-- `implementation_hash_mismatch`
-- `dangerous_inner_calldata`
-- `unrecognized_calldata`
-- unexpected target address
-- unexpected ownership transfer
-- unexpected timelock parameter change
-
-## Log Format
-
-### Text log
-
-The text log is intended for live operator review and incident response.
-
-### JSON Lines log
-
-The JSON log is intended for scripting, filtering, and later analysis.
-
-Each line is a standalone JSON object containing, at minimum:
-
-- timestamp
-- event kind
-- operation identifier where applicable
+- operation id
 - target address
-- decoded calldata when available
-- risk level and risk reasons
+- value
+- predecessor
+- delay
+- ready timestamp
+- risk level
+- decoded outer calldata
+- decoded inner calldata when `upgradeToAndCall` contains an initializer
 
-## Limitations
+That means you can quickly answer:
 
-The monitor has important limits:
+- What contract will be called?
+- Is it an upgrade?
+- Is admin or ownership changing?
+- Is timelock delay being reduced?
+- Is there a nested initializer that changes state at upgrade time?
 
-- it cannot stop a transaction from executing
-- it depends on the RPC provider being available
-- calldata decoding is only as complete as the ABI fragments included in the script
-- unknown selectors are flagged but may still require manual analysis
-- implementation hash review is strongest when compared against signed release artifacts
+## Important limitation
 
-## Recommended Future Hardening
-
-Recommended future improvements include:
-
-- allowlisting approved implementation runtime hashes from signed releases
-- sending alerts to Telegram, Discord, or email
-- running the monitor on a dedicated server or VPS
-- adding process supervision so the monitor restarts automatically
-- archiving logs with backups
-
-## Summary
-
-The ATAMO monitor should be treated as a standing governance-observability control.
-
-Its role is to detect sensitive timelock activity early, improve upgrade transparency, and preserve evidence for review and incident response.
+Calldata decoding is only as complete as the ABI fragments included in the watcher. Add any project-specific initializer, admin, treasury, pause, mint, or governance functions to the ABI fragment list to get perfect decoding for your exact contracts.
