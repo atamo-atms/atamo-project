@@ -570,7 +570,7 @@ atamo-release-key-public.asc
 
 It can also be downloaded directly:
 
-https://github.com/atamo-atms/atamo-project/blob/main/atamo-release-key-public.asc
+https://raw.githubusercontent.com/atamo-atms/atamo-project/main/atamo-release-key-public.asc
 
 ### Import the key
 
