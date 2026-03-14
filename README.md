@@ -1,4 +1,5 @@
 # ATAMO (ATMS)
+Security-first ERC-20 infrastructure with multisig governance, enforced timelock control, and verifiable releases.
 
 ATAMO is a governance-controlled ERC-20 token on Ethereum designed to eliminate unilateral administrative control through multisig governance and enforced timelock delays.
 
@@ -43,6 +44,8 @@ ATAMO is a governance-controlled ERC-20 token on Ethereum designed to eliminate 
 
 - [Quick Links](#quick-links)
 - [Overview](#overview)
+- [Security Summary](#Security-Summary)
+- [Protocol Contract Scope](#Protocol-Contract-Scope)
 - [Trust Model](#trust-model)
 - [Security Guarantees](#security-guarantees)
 - [Threat Model Summary](#threat-model-summary)
@@ -79,7 +82,7 @@ ATAMO is a governance-controlled ERC-20 token on Ethereum designed to eliminate 
 | 🔍 Verification Guide | https://www.atamo-atms.org/verify.html |
 | 📦 GitHub Repository | https://github.com/atamo-atms/atamo-project |
 | 📖 Documentation Index | [`docs/INDEX.md`](docs/INDEX.md) |
-| 🛡 Security Policy | [`security/SECURITY.md`](security/SECURITY.md) |
+| 🛡 Security Policy | [`SECURITY.md`](SECURITY.md) |
 | 🧪 Test Suite | [`TESTING.md`](TESTING.md) |
 | 🔐 Release Verification | [`docs/RELEASE_SIGNING.md`](docs/RELEASE_SIGNING.md) |
 | 📄 Deployment Record | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) |
@@ -99,6 +102,40 @@ All administrative actions — minting, pausing, upgrades, and parameter changes
 3. **Public visibility before execution**
 
 This makes ATAMO closer to governed infrastructure than a traditional admin-key token.
+
+------------------------------------------------------------------------
+
+## Security Summary
+
+| Property | Design |
+|--------|--------|
+| Governance | 2-of-3 Safe Multisig |
+| Execution Delay | Timelock (48 hours) |
+| Upgrade Mechanism | UUPS Proxy |
+| Direct Admin Key | None |
+| Mint Authority | Timelock only |
+| Supply Cap | 200,000,000 ATAMO |
+| Upgrade Safety | Multisig → Timelock → Execution |
+| Governance Visibility | All actions scheduled onchain |
+| Release Integrity | PGP-signed releases |
+| Build Reproducibility | Deterministic builds |
+
+------------------------------------------------------------------------
+
+## Protocol Contract Scope
+
+The ATAMO protocol consists of the following core contracts:
+
+| Contract | Purpose |
+|--------|---------|
+| SecureToken.sol | ERC-20 token implementation |
+| Timelock.sol | Governance delay enforcement |
+| SecureTokenGovernance.sol | Governance helper contract |
+
+These contracts define the entire ATAMO protocol logic.
+
+Auxiliary scripts, monitoring tools, and deployment utilities are not
+part of the protocol trust surface.
 
 ------------------------------------------------------------------------
 
@@ -544,8 +581,8 @@ Full documentation is available in the `docs/` directory.
 
 ### Security
 
-- [`security/SECURITY.md`](security/SECURITY.md)
-- [`security/SECURITY_CONTACT.md`](security/SECURITY_CONTACT.md)
+- [`SECURITY.md`](SECURITY.md)
+- [`SECURITY_CONTACT.md`](SECURITY_CONTACT.md)
 - [`docs/SECURITY_ARCHITECTURE.md`](docs/SECURITY_ARCHITECTURE.md)
 - [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md)
 - [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md)
@@ -611,7 +648,7 @@ Reports can be submitted to:
 
 **security@atamo-atms.org**
 
-For full disclosure policy see [`security/SECURITY_CONTACT.md`](security/SECURITY_CONTACT.md).
+For full disclosure policy see [`SECURITY_CONTACT.md`](SECURITY_CONTACT.md).
 
 Responsible disclosure allows issues to be fixed before they can be exploited.
 
@@ -691,10 +728,6 @@ docs/
   architecture_diagram.svg
   authority_boundaries_diagram.svg
   upgrade_flow_diagram.svg
-
-security/
-  SECURITY.md
-  SECURITY_CONTACT.md
 
 scripts/
   deployGovernance.js
