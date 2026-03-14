@@ -29,7 +29,7 @@ Security contact: **security@atamo-atms.org** (see repository security policy)
 
 - **Security Overview:** [`SECURITY.md`](SECURITY.md)
 - **Security Architecture:** [`SECURITY_ARCHITECTURE.md`](SECURITY_ARCHITECTURE.md)
-- **Security Contact:** [`../SECURITY_CONTACT.md`](../SECURITY_CONTACT.md)
+- **Security Contact:** [`../security/SECURITY_CONTACT.md`](../security/SECURITY_CONTACT.md)
 - **Security Model:** [`SECURITY_MODEL.md`](SECURITY_MODEL.md)
 - **Threat Model:** [`THREAT_MODEL.md`](THREAT_MODEL.md)
 - **Security Assumptions:** [`ASSUMPTIONS.md`](ASSUMPTIONS.md)
