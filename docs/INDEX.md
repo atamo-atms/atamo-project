@@ -1,10 +1,16 @@
 # ATAMO Documentation Index
 
-This index lists the canonical documentation for ATAMO (ATMS).
+This index lists the canonical technical documentation for the
+ATAMO (ATMS) protocol, including architecture design, governance
+procedures, security model, and operational guidelines.
 
 ---
 
-## Start Here
+## Getting Started
+
+For a high-level overview of the protocol, start with:
+
+**Architecture Overview →** [`ARCHITECTURE.md`](ARCHITECTURE.md)
 
 - **Project Overview & Verification:** [`../README.md`](../README.md)
 - **Security Release Process:** [`../SECURITY_RELEASE_PROCESS.md`](../SECURITY_RELEASE_PROCESS.md)
@@ -49,6 +55,17 @@ Security contact: **security@atamo-atms.org** (see repository security policy)
 - **Technical Specification:** [`SPEC.md`](SPEC.md)
 - **Why Timelocks Matter:** [`TIMELOCK.md`](TIMELOCK.md)
 - **Upgrade Policy:** [`UPGRADE_POLICY.md`](UPGRADE_POLICY.md)
+
+---
+
+## Architecture Diagrams
+
+These diagrams illustrate the governance control chain and security
+boundaries of the ATAMO protocol.
+
+- **Governance Architecture:** [`architecture_diagram.svg`](architecture_diagram.svg)
+- **Authority Boundaries:** [`authority_boundaries_diagram.svg`](authority_boundaries_diagram.svg)
+- **Upgrade Governance Flow:** [`upgrade_flow_diagram.svg`](upgrade_flow_diagram.svg)
 
 ---
 
