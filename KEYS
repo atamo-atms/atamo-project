@@ -1,0 +1,52 @@
+ATAMO Trusted Release Signing Keys
+=================================
+
+This file lists the OpenPGP keys authorized to sign official ATAMO
+releases, deployment statements, and release manifests.
+
+Users should verify the fingerprint of the signing key before trusting
+any signed artifacts.
+
+---------------------------------------------------------------------
+
+Primary ATAMO Release Signing Key
+
+Name: ATAMO Release Key
+Purpose: Official release signing identity
+
+Fingerprint:
+05E5 39A2 05D1 33DE 4446 0BD6 3311 09D8 AFF8 B090
+
+Key ID:
+331109D8AFF8B090
+
+---------------------------------------------------------------------
+
+Verification Instructions
+
+Import the public key:
+
+    gpg --import atamo-release-key-public.asc
+
+Verify the fingerprint:
+
+    gpg --fingerprint 331109D8AFF8B090
+
+Expected fingerprint:
+
+    05E5 39A2 05D1 33DE 4446 0BD6 3311 09D8 AFF8 B090
+
+---------------------------------------------------------------------
+
+This key is used to sign:
+
+• Git tags
+• Release archives
+• Release checksum files
+• Deployment statements
+• Machine-readable deployment manifests
+
+If the release signing key ever changes, a transition statement will be
+published and signed by the previous trusted key.
+
+---------------------------------------------------------------------
