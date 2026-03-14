@@ -388,29 +388,29 @@ Each manifest contains SHA-256 hashes of the security-critical files that define
 Example release files:
 
 ```text
-releases/manifest-2026-03-12.txt
-releases/manifest-2026-03-12.txt.sha256
-releases/manifest-2026-03-12.txt.sha256.asc
+releases/manifest-2026-03-14.txt
+releases/manifest-2026-03-14.txt.sha256
+releases/manifest-2026-03-14.txt.sha256.asc
 ```
 
 ### Verify the release manifest
 
 ```bash
-gpg --verify releases/manifest-2026-03-12.txt.sha256.asc releases/manifest-2026-03-12.txt.sha256
-sha256sum -c releases/manifest-2026-03-12.txt.sha256
+gpg --verify releases/manifest-2026-03-14.txt.sha256.asc releases/manifest-2026-03-14.txt.sha256
+sha256sum -c releases/manifest-2026-03-14.txt.sha256
 ```
 
 Expected result:
 
 ```text
 Good signature
-releases/manifest-2026-03-12.txt: OK
+releases/manifest-2026-03-14.txt: OK
 ```
 
 ### Inspect the manifest
 
 ```bash
-cat releases/manifest-2026-03-12.txt
+cat releases/manifest-2026-03-14.txt
 ```
 
 This file lists the SHA-256 hashes of the critical repository files used for the ATAMO mainnet deployment, allowing independent verification of the protocol source code and configuration.
@@ -743,9 +743,9 @@ scripts/
   verify-release-example.sh
 
 releases/
-  manifest-2026-03-12.txt
-  manifest-2026-03-12.txt.sha256
-  manifest-2026-03-12.txt.sha256.asc
+  manifest-2026-03-14.txt
+  manifest-2026-03-14.txt.sha256
+  manifest-2026-03-14.txt.sha256.asc
 
 test/
   governance.test.js
@@ -778,7 +778,7 @@ releases/
   atamo-v1.0.0-source.tar.gz
   atamo-v1.0.0-release-notes.txt
   deployment-manifest.mainnet.json
-  ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt
+  ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-14.txt
   manifest-2026-03-14.txt
   manifest-2026-03-14.txt.asc
 
@@ -807,7 +807,7 @@ Expected result:
 atamo-v1.0.0-source.tar.gz: OK  
 atamo-v1.0.0-release-notes.txt: OK  
 deployment-manifest.mainnet.json: OK  
-ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt: OK
+ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-14.txt: OK
 
 If all files verify successfully, the release artifacts are authentic and
 match the signed release manifest.
