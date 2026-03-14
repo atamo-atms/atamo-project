@@ -2,13 +2,12 @@
 node_modules/
 
 # Hardhat
-artifacts/
-cache/
-.openzeppelin/
+/artifacts
+/cache/
+/.openzeppelin/
 
-#Files for the website repository not for project repository
-security.txt
-SECURITY.txt
+# Git
+./.git
 
 # Environment variables
 .env
