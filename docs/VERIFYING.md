@@ -104,6 +104,76 @@ These allow anyone to:
 
 ---
 
+# Step 5 — Verify Release Artifacts
+
+ATAMO releases include a signed checksum manifest that defines the
+official release artifacts.
+
+The manifest lists SHA256 hashes of each release file and is signed
+using the ATAMO Release PGP key.
+
+Release files are located in:
+
+
+releases/
+
+
+Example:
+
+
+releases/
+atamo-v1.0.0-source.tar.gz
+atamo-v1.0.0-release-notes.txt
+deployment-manifest.mainnet.json
+ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt
+manifest-2026-03-14.txt
+manifest-2026-03-14.txt.asc
+
+
+## Import the ATAMO release key
+
+
+gpg --import atamo-release-key-public.asc
+
+
+Verify the fingerprint:
+
+
+05E539A205D133DE44460BD6331109D8AFF8B090
+
+
+## Verify the signed manifest
+
+
+gpg --verify manifest-2026-03-14.txt.asc manifest-2026-03-14.txt
+
+
+Expected result:
+
+
+Good signature from "ATAMO Release Key"
+
+
+## Verify release artifact hashes
+
+
+sha256sum -c manifest-2026-03-14.txt
+
+
+Expected result:
+
+
+atamo-v1.0.0-source.tar.gz: OK
+atamo-v1.0.0-release-notes.txt: OK
+deployment-manifest.mainnet.json: OK
+ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt: OK
+
+
+If all files verify successfully, the release artifacts are authentic
+and match the signed release manifest.
+
+---
+
 # What This Proves
 
 Independent verification confirms:

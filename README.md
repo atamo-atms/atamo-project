@@ -761,6 +761,59 @@ test/
 
 ------------------------------------------------------------------------
 
+## Release Verification
+
+All official ATAMO releases are defined by a signed checksum manifest.
+
+The manifest contains SHA256 hashes of all release artifacts and is signed
+with the ATAMO Release PGP key.
+
+Release artifacts are located in:
+
+releases/
+
+Example:
+
+releases/
+  atamo-v1.0.0-source.tar.gz
+  atamo-v1.0.0-release-notes.txt
+  deployment-manifest.mainnet.json
+  ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt
+  manifest-2026-03-14.txt
+  manifest-2026-03-14.txt.asc
+
+### Step 1 — Import the ATAMO release key
+
+gpg --import atamo-release-key-public.asc
+
+Verify the fingerprint:
+
+05E539A205D133DE44460BD6331109D8AFF8B090
+
+### Step 2 — Verify the signed manifest
+
+gpg --verify manifest-2026-03-14.txt.asc manifest-2026-03-14.txt
+
+You should see:
+
+Good signature from "ATAMO Release Key"
+
+### Step 3 — Verify release artifacts
+
+sha256sum -c manifest-2026-03-14.txt
+
+Expected result:
+
+atamo-v1.0.0-source.tar.gz: OK  
+atamo-v1.0.0-release-notes.txt: OK  
+deployment-manifest.mainnet.json: OK  
+ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt: OK
+
+If all files verify successfully, the release artifacts are authentic and
+match the signed release manifest.
+
+------------------------------------------------------------------------
+
 ## Disclaimer
 
 ATAMO is open-source software deployed on a public blockchain.
