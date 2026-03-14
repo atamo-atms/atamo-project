@@ -657,7 +657,7 @@ Responsible disclosure allows issues to be fixed before they can be exploited.
 
 ATAMO releases and manifests are signed using the ATAMO release PGP key.
 
-Trusted signing keys are listed in the repository KEYS file.
+Release signing keys are listed in the `KEYS` file.
 
 KEYS
 
