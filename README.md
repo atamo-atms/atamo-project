@@ -606,6 +606,8 @@ Full documentation is available in the `docs/` directory.
 - [`docs/RELEASE_SIGNING.md`](docs/RELEASE_SIGNING.md)
 - [`docs/CONTRACT_AUTHENTICITY_AND_DEPLOYMENT_STATEMENT.md`](docs/CONTRACT_AUTHENTICITY_AND_DEPLOYMENT_STATEMENT.md)
 - [`SECURITY_RELEASE_PROCESS.md`](SECURITY_RELEASE_PROCESS.md)
+- [`RELEASE_PROCESS.md`](RELEASE_PROCESS.md)
+- [`SECURITY_AUDIT_CHECKS.md`](SECURITY_AUDIT_CHECKS.md)
 - [`CHANGELOG.md`](CHANGELOG.md)
 
 ------------------------------------------------------------------------
