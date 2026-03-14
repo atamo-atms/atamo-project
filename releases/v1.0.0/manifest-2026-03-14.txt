@@ -1,0 +1,4 @@
+34b1f394c08070de600ad8139e968dbcf4f130813cedc64758ef87c823284093  atamo-v1.0.0-source.tar.gz
+bdd2972b66f0ca6a67c5c235a0de6b315c260f72bc7c5142ff61650dd2cfeae3  atamo-v1.0.0-release-notes.txt
+6c3c150e33579fd822db60da49b0a696a8c2df42af76b822ee6ef26b2a0e0dc0  deployment-manifest.mainnet.json
+831dbb4e01c5a43337865bacd765668a2dec0f254959c7444f005ce802190db8  ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt

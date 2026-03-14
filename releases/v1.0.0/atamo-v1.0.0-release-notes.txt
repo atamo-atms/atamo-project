@@ -1,0 +1,168 @@
+ATAMO v1.0.0 — Release Notes
+
+Release Date: 2026-03-14
+
+------------------------------------------------------------------------
+
+1. Version
+
+ATAMO Protocol — v1.0.0
+
+This is the initial public release of the ATAMO smart contract system
+and repository.
+
+------------------------------------------------------------------------
+
+2. Summary of Changes
+
+This release introduces the first stable implementation of the ATAMO
+protocol components, including:
+
+-   SecureToken (ERC-20 compatible token contract)
+-   SecureTokenGovernance module
+-   Timelock governance delay contract
+-   Governance upgrade authorization flow
+-   Hardhat-based deployment scripts
+-   Full test suite for token, timelock, governance, and upgrade paths
+-   Documentation covering architecture, security model, monitoring,
+    deployment, and governance procedures
+-   PGP release signing infrastructure
+-   Signed release checksum manifest
+
+This version establishes the baseline protocol architecture and
+governance framework for ATAMO.
+
+------------------------------------------------------------------------
+
+3. Security-Impacting Changes
+
+This release defines the core security model of the protocol.
+
+Key protections include:
+
+-   Timelock-controlled governance actions
+-   Explicit upgrade authorization workflow
+-   Upgrade validation scripts
+-   Governance permission tests
+-   Security architecture documentation
+-   Threat modeling and protocol invariants documentation
+
+All sensitive governance actions must pass through the Timelock
+contract, enforcing a deliberation period before execution.
+
+The repository also includes:
+
+-   protocol invariants
+-   threat model documentation
+-   monitoring scripts for timelock scheduling events
+
+These measures aim to minimize the risk of:
+
+-   unauthorized upgrades
+-   governance misuse
+-   unnoticed parameter changes
+
+------------------------------------------------------------------------
+
+4. Deployment-Related Notes
+
+Mainnet deployment artifacts included in this release:
+
+-   deployment-manifest.mainnet.json
+-   ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt
+
+These files define:
+
+-   deployed contract addresses
+-   deployment configuration
+-   verification statements for the contracts
+
+Users and auditors should compare deployment data with the documentation
+in:
+
+-   docs/DEPLOYMENT.md
+-   docs/CONTRACT_AUTHENTICITY_AND_DEPLOYMENT_STATEMENT.md
+
+------------------------------------------------------------------------
+
+5. Compatibility Notes
+
+This release targets:
+
+-   Solidity contracts compiled with Hardhat
+-   EVM compatibility aligned with modern Ethereum mainnet environments
+
+The repository includes scripts and documentation for:
+
+-   contract deployment
+-   timelock monitoring
+-   governance validation
+-   upgrade verification
+
+Integration guidance is available in:
+
+-   docs/EXCHANGE-INTEGRATION.md
+
+------------------------------------------------------------------------
+
+6. Verification and Trust Model
+
+The integrity of this release is protected using a detached signed
+checksum manifest.
+
+Release artifacts are defined by:
+
+    manifest-2026-03-14.txt
+    manifest-2026-03-14.txt.asc
+
+Users should verify the release using the following commands:
+
+    gpg --verify manifest-2026-03-14.txt.asc manifest-2026-03-14.txt
+    sha256sum -c manifest-2026-03-14.txt
+
+Verification ensures that:
+
+-   the release files were signed by the ATAMO release key
+-   no files were modified after signing
+
+The public release key is available in the repository as:
+
+    atamo-release-key-public.asc
+
+Additional verification documentation is available in:
+
+-   docs/VERIFYING.md
+-   docs/TRUST_VERIFICATION_CHECKLIST.md
+
+------------------------------------------------------------------------
+
+7. Repository Structure
+
+Key directories included in this release:
+
+-   contracts/ — Solidity smart contracts
+-   scripts/ — deployment and validation scripts
+-   test/ — automated tests
+-   docs/ — architecture, security, and operational documentation
+-   templates/ — deployment document templates
+
+------------------------------------------------------------------------
+
+8. Maintainer Notes
+
+This release establishes the initial public baseline for the ATAMO
+protocol.
+
+Future releases may include:
+
+-   protocol upgrades via governance
+-   security improvements
+-   expanded monitoring and operational tooling
+-   additional documentation
+
+All upgrades must follow the governance and timelock procedures
+documented in the repository.
+
+------------------------------------------------------------------------
+
+End of Release Notes.

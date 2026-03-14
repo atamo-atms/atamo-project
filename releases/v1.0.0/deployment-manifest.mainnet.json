@@ -1,0 +1,95 @@
+{
+  "manifestVersion": 1,
+  "project": "ATAMO",
+  "releaseDate": "2026-03-14",
+  "statementDate": "2026-03-14",
+  "network": {
+    "name": "Ethereum Mainnet",
+    "chainId": 1
+  },
+  "signingIdentity": {
+    "name": "ATAMO Release Key",
+    "pgpFingerprint": "05E539A205D133DE44460BD6331109D8AFF8B090"
+  },
+  "officialStatement": {
+    "tokenProxyIsOfficial": true,
+    "tokenProxyStatement": "The official ATAMO token on mainnet is the proxy at 0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82. The implementation contract is not the user-facing token."
+  },
+  "contracts": {
+    "tokenProxy": {
+      "address": "0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82",
+      "role": "official-user-facing-token",
+      "proxy": true,
+      "implementation": "0x8d7896bf6326cf1A17496136D13a3C8C916d07f9",
+      "deploymentTxHash": "0xb1a4caa4a7e1d1b5cd4a4b376bd80324cab78801b0abdb083b64dc4b76669697",
+      "block": 24556713,
+      "timestampUtcDisplay": "Feb-28-2026 04:46:47 PM UTC",
+      "deployer": "0xd9B1d930089854295Ec73c844cEcF79E776bdA2f",
+      "explorerUrl": "https://etherscan.io/address/0x2e37FaCBA45c3Dc73073899c817d0C55Ee6c7b82"
+    },
+    "tokenImplementation": {
+      "address": "0x8d7896bf6326cf1A17496136D13a3C8C916d07f9",
+      "role": "token-logic-implementation",
+      "proxy": false,
+      "deploymentTxHash": "0x0dbf5e928e19b7267e1eedf66414ca229d6084707e7e966518ef7fa9831dfc56",
+      "block": 24556712,
+      "timestampUtcDisplay": "Feb-28-2026 04:46:35 PM UTC",
+      "deployer": "0xd9B1d930089854295Ec73c844cEcF79E776bdA2f",
+      "explorerUrl": "https://etherscan.io/address/0x8d7896bf6326cf1A17496136D13a3C8C916d07f9"
+    },
+    "timelockProxy": {
+      "address": "0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e",
+      "role": "deliberation-period-proxy",
+      "proxy": true,
+      "implementation": "0xaa6aC50f21fFA895C0F1e5446E41f34Bb3c7FE5c",
+      "deploymentTxHash": "0x1ea5cd36892639769a9c1cf4d2b928394323e35af4bdd984147904853c0778e1",
+      "block": 24556330,
+      "timestampUtcDisplay": "Feb-28-2026 03:29:11 PM UTC",
+      "deployer": "0xd9B1d930089854295Ec73c844cEcF79E776bdA2f",
+      "explorerUrl": "https://etherscan.io/address/0x3a4Df2897ae83C71Cc9720404891Ff55B6Df786e"
+    },
+    "timelockImplementation": {
+      "address": "0xaa6aC50f21fFA895C0F1e5446E41f34Bb3c7FE5c",
+      "role": "deliberation-period-implementation",
+      "proxy": false,
+      "deploymentTxHash": "0xd69dded0522699f9e7df2d6ae8cd2384a8c834923b3a999b175b3e76dbf4a0f1",
+      "block": 24556329,
+      "timestampUtcDisplay": "Feb-28-2026 03:28:59 PM UTC",
+      "deployer": "0xd9B1d930089854295Ec73c844cEcF79E776bdA2f",
+      "explorerUrl": "https://etherscan.io/address/0xaa6aC50f21fFA895C0F1e5446E41f34Bb3c7FE5c"
+    },
+    "governance": {
+      "address": "0x90a8215E7c9a7993927C7e9f1De48808548ac491",
+      "role": "governance-contract",
+      "proxy": false,
+      "deploymentTxHash": "0xf01dbbeebaedb0c056815bf15897f369c31a180b1516d243c34c5657161612c3",
+      "block": 24556944,
+      "timestampUtcDisplay": "Feb-28-2026 05:33:11 PM UTC",
+      "deployer": "0xd9B1d930089854295Ec73c844cEcF79E776bdA2f",
+      "explorerUrl": "https://etherscan.io/address/0x90a8215E7c9a7993927C7e9f1De48808548ac491"
+    }
+  },
+  "control": {
+    "custodianSafe": {
+      "address": "0xe3b72bdb899364ce86949746D31CCba5f384b949",
+      "role": "administrative-safe",
+      "url": "https://app.safe.global/home?safe=eth:0xe3b72bdb899364ce86949746D31CCba5f384b949"
+    },
+    "governanceAuthority": {
+      "tokenControlledBy": "timelockProxy",
+      "timelockAdminControlledBy": "custodianSafe"
+    }
+  },
+  "release": {
+    "version": "v1.0.0",
+    "gitTag": "PENDING_FIRST_RELEASE_TAG",
+    "gitCommit": "PENDING_FIRST_SIGNED_COMMIT",
+    "sourceArchiveSha256": "34b1f394c08070de600ad8139e968dbcf4f130813cedc64758ef87c823284093"
+  },
+  "notes": [
+    "The user-facing ATAMO token address is the proxy, not the implementation.",
+    "The Timelock proxy is the operational deliberation-period contract, while the implementation is not the user-facing address.",
+    "Full deployment input data is stored in templates/deployment-records-full.json before release packaging and may be distributed separately if desired.",
+    "This manifest is intended to be distributed inside releases/ and covered by the detached signature on the release checksum manifest."
+  ]
+}
