@@ -1,90 +1,125 @@
 # ATAMO Security Overview
 
-ATAMO is designed around one core principle:
+This document describes the security architecture and operational
+security model of the ATAMO protocol.
+
+For vulnerability reporting procedures see the repository SECURITY.md.
+
+ATAMO is designed around a single core rule:
 
 **No single private key can control the token.**
 
-The protocol uses layered authority separation to reduce traditional ERC-20 admin-key risk.
+Administrative authority is separated across governance layers to reduce
+the risks commonly associated with centralized ERC‑20 tokens.
 
 ---
 
-## Administrative Control Model
+## Governance Security Model
 
-All privileged actions require:
+Privileged operations require the following sequence:
 
-1. Multisig approval (2-of-3 Safe)
-2. On-chain scheduling via Timelock
-3. Mandatory waiting period (minDelay)
+1. Multisig approval (2‑of‑3 Safe)
+2. Scheduling through the Timelock contract
+3. Mandatory delay period
 4. Public execution onchain
 
-No externally owned account (EOA) can directly mint, pause, or upgrade the token.
+This architecture ensures administrative actions are visible before
+execution.
+
+Control chain:
+
+Safe Multisig → Timelock → Token Proxy → Implementation
 
 ---
 
-## What This Design Prevents
+## Privileged Actions
 
-Under the current deployment configuration and permissions model, the following cannot occur instantly by a single key:
+The following operations are restricted to governance:
 
-- Instant mint by a single wallet
-- Unilateral upgrades by a single wallet
-- Unilateral pause by a single wallet
-- Hidden admin changes without public onchain scheduling
+• Minting new tokens  
+• Contract upgrades  
+• Protocol configuration changes  
+• Emergency administrative actions
+
+All such operations must pass through the multisig + timelock pipeline.
 
 ---
 
-## Upgradeability Risk (Acknowledged)
+## Upgradeability Risk
 
-ATAMO is upgradeable (UUPS). This allows improvements and fixes but introduces governance risk.
+ATAMO uses a UUPS upgradeable proxy architecture.
+
+While upgradeability enables maintenance and security fixes, it
+introduces governance risk.
 
 Mitigations:
 
-- Upgrades require **2-of-3 Safe approval**
-- Upgrades must pass through the **timelock delay**
-- Token upgrades use a **commit → approve → execute** pipeline
-- Upgradeable contract changes must pass **storage-layout validation** before execution
+• Multisig approval requirement  
+• Mandatory timelock delay  
+• Publicly visible governance scheduling  
+• Storage‑layout compatibility validation before execution
 
-Validation commands:
+Upgrade validation commands:
 
-```bash
-npm run validate:token
+npm run validate:token  
 npm run validate:timelock
-```
 
-See `UPGRADE_POLICY.md` for the formal procedure.
+See: `UPGRADE_POLICY.md`
 
 ---
 
 ## Supply Protection
 
-Minting rules:
+Token supply rules:
 
-- Only the Timelock may mint (`mintByTimelock`)
-- Minting requires multisig approval + timelock delay
-- Supply cap is hard-enforced
+• Only the Timelock contract may mint
+• Minting requires multisig approval and timelock delay
+• Total supply cannot exceed the defined maximum
 
-**Maximum mintable supply: 200,000,000 ATAMO**
+Maximum supply:
+
+200,000,000 ATAMO
 
 ---
 
-## Key Compromise Scenario
+## Key Compromise Scenarios
 
-- **1 signer compromised:** insufficient for privileged execution
-- **2 signers compromised:** governance control can be lost (catastrophic risk)
+Compromise of one signer:
 
-The timelock provides a detection and response window but does not eliminate governance risk.
+Insufficient for governance control.
+
+Compromise of two signers:
+
+Governance control could be lost.
+
+The timelock delay provides time for detection and response but does not
+fully eliminate governance risk.
+
+---
+
+## Operational Monitoring
 
 Operators should monitor:
 
-- Safe transaction queue
-- Timelock `OperationScheduled` events
-- Upgrade events
-
----
-
-## Operational Security
+• Safe multisig transaction queue  
+• Timelock `OperationScheduled` events  
+• Timelock execution events  
+• Token mint events  
+• Token upgrade events  
 
 See:
 
-- `SIGNER-COMPROMISE-PLAYBOOK.md`
-- `OPERATIONS.md`
-- `RUNBOOK.md`
+MONITORING.md
+
+---
+
+## Operational Security Documents
+
+Additional operational security procedures are described in:
+
+• SIGNER-COMPROMISE-PLAYBOOK.md  
+• OPERATIONS.md  
+• RUNBOOK.md
+
+These documents define response procedures for governance and signer
+incidents.
