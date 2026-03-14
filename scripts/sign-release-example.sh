@@ -6,7 +6,7 @@ set -euo pipefail
 
 KEY_ID="${KEY_ID:-331109D8AFF8B090}"
 VERSION="${VERSION:-v1.0.0}"
-DATE="${DATE:-2026-03-09}"
+DATE="${DATE:-2026-03-14}"
 RELEASE_DIR="${RELEASE_DIR:-releases}"
 
 mkdir -p "$RELEASE_DIR"

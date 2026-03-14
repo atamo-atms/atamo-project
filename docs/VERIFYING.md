@@ -125,7 +125,7 @@ releases/
 atamo-v1.0.0-source.tar.gz
 atamo-v1.0.0-release-notes.txt
 deployment-manifest.mainnet.json
-ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt
+ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-14.txt
 manifest-2026-03-14.txt
 manifest-2026-03-14.txt.asc
 
@@ -166,7 +166,7 @@ Expected result:
 atamo-v1.0.0-source.tar.gz: OK
 atamo-v1.0.0-release-notes.txt: OK
 deployment-manifest.mainnet.json: OK
-ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt: OK
+ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-14.txt: OK
 
 
 If all files verify successfully, the release artifacts are authentic

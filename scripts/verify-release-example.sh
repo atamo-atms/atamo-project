@@ -5,7 +5,7 @@ set -euo pipefail
 # Verifies the signed Git tag, signed release artifacts, and checksums.
 
 VERSION="${VERSION:-v1.0.0}"
-DATE="${DATE:-2026-03-09}"
+DATE="${DATE:-2026-03-14}"
 RELEASE_DIR="${RELEASE_DIR:-releases}"
 
 echo "[1/7] Verifying signed Git tag..."

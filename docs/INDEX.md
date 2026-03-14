@@ -103,7 +103,7 @@ Scripts used to create and verify signed releases:
 
 Release templates used during publication:
 
-- `templates/ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt`
+- `templates/ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-14.txt`
 - `templates/deployment-manifest.json`
 - `templates/deployment-records-full.json`
 

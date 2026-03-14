@@ -73,7 +73,7 @@ If you have more release artifacts, append them:
 
 ```bash
 sha256sum releases/deployment-manifest.mainnet.json >> releases/atamo-v1.0.0.sha256
-sha256sum releases/ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt >> releases/atamo-v1.0.0.sha256
+sha256sum releases/ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-14.txt >> releases/atamo-v1.0.0.sha256
 ```
 
 ---
@@ -91,7 +91,7 @@ gpg --armor --detach-sign releases/atamo-v1.0.0.sha256
 
 ```bash
 gpg --armor --detach-sign releases/deployment-manifest.mainnet.json
-gpg --armor --detach-sign releases/ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt
+gpg --armor --detach-sign releases/ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-14.txt
 ```
 
 ---
@@ -103,7 +103,7 @@ git tag -v v1.0.0
 gpg --verify releases/atamo-v1.0.0-source.tar.gz.asc releases/atamo-v1.0.0-source.tar.gz
 gpg --verify releases/atamo-v1.0.0.sha256.asc releases/atamo-v1.0.0.sha256
 gpg --verify releases/deployment-manifest.mainnet.json.asc releases/deployment-manifest.mainnet.json
-gpg --verify releases/ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt.asc releases/ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt
+gpg --verify releases/ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-14.txt.asc releases/ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-14.txt
 sha256sum -c releases/atamo-v1.0.0.sha256
 ```
 
@@ -146,7 +146,7 @@ gpg --verify atamo-v1.0.0.sha256.asc atamo-v1.0.0.sha256
 sha256sum -c atamo-v1.0.0.sha256
 
 # 6. Verify the deployment statement and manifest
-gpg --verify ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt.asc ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt
+gpg --verify ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-14.txt.asc ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-14.txt
 gpg --verify deployment-manifest.mainnet.json.asc deployment-manifest.mainnet.json
 ```
 
