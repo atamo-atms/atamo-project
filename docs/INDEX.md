@@ -12,12 +12,14 @@ For a high-level overview of the protocol, start with:
 
 **Architecture Overview →** [`ARCHITECTURE.md`](ARCHITECTURE.md)
 
-- **Project Overview & Verification:** [`../README.md`](../README.md)
+
+- **Quickstart:** [`QUICKSTART.md`](QUICKSTART.md)
+- **Repository Structure Map:** [`REPO_MAP.md`](REPO_MAP.md)
+- **Project Overview:** [`../README.md`](../README.md)
 - **Security Release Process:** [`../SECURITY_RELEASE_PROCESS.md`](../SECURITY_RELEASE_PROCESS.md)
 - **Public Verification Guide:** [`VERIFYING.md`](VERIFYING.md)
 - **Canonical Deployment Record:** [`DEPLOYMENT.md`](DEPLOYMENT.md)
 - **Changelog / Releases:** [`../CHANGELOG.md`](../CHANGELOG.md)
-- **Quickstart:** [`QUICKSTART.md`](QUICKSTART.md)
 
 ---
 
@@ -30,6 +32,7 @@ Security contact: **security@atamo-atms.org** (see repository security policy)
 - **Security Contact:** [`../SECURITY_CONTACT.md`](../SECURITY_CONTACT.md)
 - **Security Model:** [`SECURITY_MODEL.md`](SECURITY_MODEL.md)
 - **Threat Model:** [`THREAT_MODEL.md`](THREAT_MODEL.md)
+- **Security Assumptions:** [`ASSUMPTIONS.md`](ASSUMPTIONS.md)
 - **Protocol Invariants:** [`PROTOCOL_INVARIANTS.md`](PROTOCOL_INVARIANTS.md)
 - **Audit Preparation:** [`AUDIT_PREPARATION.md`](AUDIT_PREPARATION.md)
 - **Monitoring Guide:** [`MONITORING.md`](MONITORING.md)
