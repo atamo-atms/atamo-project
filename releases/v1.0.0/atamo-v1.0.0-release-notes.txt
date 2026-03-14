@@ -69,7 +69,7 @@ These measures aim to minimize the risk of:
 Mainnet deployment artifacts included in this release:
 
 -   deployment-manifest.mainnet.json
--   ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt
+-   ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-14.txt
 
 These files define:
 
