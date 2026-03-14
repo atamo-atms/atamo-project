@@ -40,3 +40,16 @@ This project follows semantic versioning: `MAJOR.MINOR.PATCH`.
 - **Token Implementation:** `0x8d7896bf6326cf1A17496136D13a3C8C916d07f9`
 
 ---
+
+### Release Integrity
+
+Release manifest:
+
+`releases/manifest-2026-03-14.txt`
+
+Manifest SHA256:
+
+`8e6ede2771aca222d7f6776038cae17b142ab27f7905e1e575b9c1a36df85403`
+
+This manifest cryptographically defines the ATAMO v1.0.0 release.
+All release artifacts are verified against this signed checksum manifest.
