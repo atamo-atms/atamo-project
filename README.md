@@ -812,6 +812,10 @@ ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-03-09.txt: OK
 If all files verify successfully, the release artifacts are authentic and
 match the signed release manifest.
 
+Release verification instructions are available in:
+
+docs/VERIFYING.md
+
 ------------------------------------------------------------------------
 
 ## Disclaimer
