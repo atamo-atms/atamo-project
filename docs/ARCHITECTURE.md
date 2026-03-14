@@ -1,196 +1,165 @@
-# ATAMO System Architecture
+# ATAMO Architecture
 
-This document describes the structural design of the ATAMO protocol,
-including governance components, execution flow, and trust boundaries.
+This document describes the architectural design of the ATAMO protocol and the governance mechanisms that enforce its security model.
 
-ATAMO is designed to remove traditional single-admin control commonly
-found in ERC-20 tokens and replace it with a layered governance model
-based on multisig consensus and enforced on-chain delays.
+ATAMO is designed to eliminate unilateral administrative control by enforcing a layered governance system composed of:
 
----
+- Safe multisig governance
+- a mandatory timelock delay
+- upgradeable proxy contracts
 
-# Governance Architecture
+The goal is to ensure that **no single actor can directly control token supply, upgrades, or protocol configuration.**
+
+------------------------------------------------------------------------
+
+## Governance Control Chain
 
 <p align="center">
-  <img src="architecture_diagram.svg" width="720">
+  <img src="architecture_diagram.svg" alt="ATAMO Governance Architecture">
 </p>
 
-The governance architecture follows a strict control chain:
+The ATAMO protocol uses the following governance control chain:
 
+Safe Multisig → Timelock Proxy → Token Proxy → Token Implementation
 
-ATAMO Custodian Safe (2-of-3 multisig)
-↓
-Timelock Proxy
-↓
-Timelock Implementation
-↓
-ATAMO Token Proxy
-↓
-Token Implementation
+### Safe Multisig
 
-
-This structure ensures that no single private key can directly control
-the token or execute administrative actions.
-
-All privileged operations must pass through the timelock layer.
-
----
-
-# Core Components
-
-## 1. ATAMO Custodian Safe
-
-The Safe multisig is the root governance authority.
+The **ATAMO Custodian Safe** acts as the root governance authority.
 
 Properties:
 
-- Threshold: **2-of-3 signers**
-- Prevents unilateral control by any individual signer
-- Required for all administrative actions
+- 2-of-3 signer threshold
+- no single signer can execute privileged actions
+- proposals must be approved by multiple custodians
 
-The Safe **owns the Timelock proxy**, making it the only entity capable
-of scheduling or executing privileged operations.
+The multisig does **not** directly control the token contract.
 
----
+All privileged actions must pass through the timelock.
 
-## 2. Timelock (Deliberation Period)
+------------------------------------------------------------------------
 
-The timelock enforces a mandatory review period before governance
-actions execute.
+### Timelock Contract
+
+The timelock enforces the **deliberation period** between governance approval and execution.
 
 Responsibilities:
 
-- schedule operations with enforced delay
-- enforce a grace window for execution
-- provide on-chain visibility of governance actions
-- allow cancellation of scheduled operations (guardian optional)
-- enforce self-governed parameter changes
+- schedule governance operations
+- enforce a minimum delay before execution
+- provide public visibility of pending actions
 
-Timelock parameters:
+Key properties:
 
+| Parameter | Value |
+|---|---|
+| Minimum Delay | 48 hours |
+| Grace Period | 14 days |
+| Guardian | Disabled |
 
-minDelay: 2 days
-gracePeriod: 14 days
-guardian: disabled
+The timelock ensures that governance actions cannot execute immediately after approval.
 
+------------------------------------------------------------------------
 
-The timelock ensures that governance actions cannot execute immediately,
-providing time for monitoring and external review.
+### Token Proxy
 
----
+The ATAMO token is deployed as a **UUPS upgradeable proxy**.
 
-## 3. ATAMO Token (SecureToken)
+The proxy:
 
-ATAMO is an upgradeable ERC-20 token implemented using the **UUPS proxy pattern**.
+- exposes the ERC‑20 interface to users
+- delegates execution to the implementation contract
+- allows upgrades through governance
 
-Security properties:
+Users interact with the proxy contract, not the implementation.
 
-- owner is permanently set to the **Timelock proxy**
-- minting restricted to the timelock
-- pause/unpause restricted to the timelock
-- upgrades restricted by a commit-approval pipeline
+------------------------------------------------------------------------
 
-The token contract itself contains no externally accessible
-administrative authority.
+### Token Implementation
 
----
+The implementation contract contains the ERC‑20 logic and governance‑controlled functionality.
 
-## 4. SecureTokenGovernance (Helper Contract)
+Responsibilities:
 
-`SecureTokenGovernance` is a non-upgradeable helper contract that
-simplifies governance proposal management.
+- token transfers
+- minting
+- governance hooks
+- upgrade authorization
 
-Functions:
+All privileged actions are restricted to the timelock governance path.
 
-- records governance proposals initiated by the Safe
-- stores calldata intended for timelock execution
-- provides read helpers for Safe operators
-- improves transparency for governance actions
+------------------------------------------------------------------------
 
-The helper contract **does not execute governance actions** and does not
-possess administrative authority.
-
----
-
-# Authority Boundaries
+## Upgrade Governance Flow
 
 <p align="center">
-  <img src="authority_boundaries_diagram.svg" width="760">
+  <img src="upgrade_flow_diagram.svg" alt="ATAMO Upgrade Governance Flow">
 </p>
 
-ATAMO separates responsibilities across distinct layers:
+Upgrades follow a multi‑step governance process:
+
+1. Safe multisig approves a governance proposal
+2. the proposal is scheduled in the timelock
+3. a mandatory delay allows public review
+4. the timelock executes the upgrade
+
+Example upgrade operations:
+
+upgradeTo(newImplementation)
+
+upgradeToAndCall(newImplementation, data)
+
+This process prevents silent or immediate upgrades.
+
+------------------------------------------------------------------------
+
+## Authority Boundaries
+
+<p align="center">
+  <img src="authority_boundaries_diagram.svg" alt="ATAMO Authority Boundaries">
+</p>
+
+The protocol separates authority into distinct layers.
 
 | Layer | Responsibility |
-|------|---------------|
-| Users | Interact with the ERC-20 token |
-| Governance Control | Multisig decision making |
-| Governance Enforcement | Timelock execution constraints |
-| Token Logic | ERC-20 implementation |
+|---|---|
+| Users | interact with the ERC‑20 token |
+| Governance Control | multisig signers approve actions |
+| Governance Enforcement | timelock enforces delay |
+| Token Logic | upgradeable implementation contract |
 
-This separation ensures that:
+This separation prevents any single layer from controlling the entire system.
 
-- users interact only with the token proxy
-- governance authority is isolated from execution logic
-- administrative privileges are constrained by the timelock
+------------------------------------------------------------------------
 
----
+## Governance Security Properties
 
-# Upgrade Governance Flow
+The architecture enforces the following security properties:
 
-<p align="center">
-  <img src="upgrade_flow_diagram.svg" width="720">
-</p>
+- no private admin key
+- multisig approval required for privileged actions
+- mandatory delay before execution
+- publicly observable governance operations
+- upgradeability controlled through governance
 
-Upgrades follow a multi-step governance pipeline.
+These properties are enforced at the smart‑contract level and can be independently verified onchain.
 
-Simplified flow:
+------------------------------------------------------------------------
 
+## Relationship to Other Documentation
 
-Safe multisig approval
-↓
-Timelock scheduling
-↓
-Mandatory delay (review window)
-↓
-Execution via timelock
-↓
-upgradeTo / upgradeToAndCall
+This document describes the **structural architecture** of the protocol.
 
+Related documentation:
 
-The upgrade process is additionally protected by an internal commit /
-approval mechanism implemented in the token contract.
+| Document | Purpose |
+|---|---|
+| SECURITY_ARCHITECTURE.md | detailed security design |
+| SECURITY_MODEL.md | formal security assumptions |
+| THREAT_MODEL.md | adversarial analysis |
+| PROTOCOL_INVARIANTS.md | invariants enforced by contracts |
+| UPGRADE_POLICY.md | governance upgrade rules |
+| MONITORING.md | operational monitoring guidance |
 
----
+For a complete documentation map see:
 
-# Design Principles
-
-ATAMO architecture is built around several guiding principles:
-
-### Eliminate Single-Key Control
-Administrative authority is distributed across multiple signers.
-
-### Enforce Deliberation
-All governance actions must pass through a timelock delay.
-
-### Maintain Auditability
-Every governance action is recorded onchain before execution.
-
-### Minimize Privileged Surface Area
-Token permissions are restricted exclusively to the timelock.
-
----
-
-# Related Documents
-
-Additional technical and security documentation:
-
-
-docs/SECURITY_ARCHITECTURE.md
-docs/SECURITY_MODEL.md
-docs/THREAT_MODEL.md
-docs/UPGRADE_POLICY.md
-docs/REPRODUCIBLE_BUILD.md
-
-
-These documents provide deeper analysis of security assumptions,
-threat models, and operational procedures.
+docs/INDEX.md
