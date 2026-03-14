@@ -1,6 +1,13 @@
 # ATAMO Release Signing Workflow
 
-This file gives you one clean workflow you can repeat for every ATAMO release.
+Official ATAMO release signing key fingerprint:
+
+05E5 39A2 05D1 33DE 4446 0BD6 3311 09D8 AFF8 B090
+
+Users should verify that any imported public key matches this
+fingerprint before trusting signed releases.
+
+---
 
 ## Release goals
 
