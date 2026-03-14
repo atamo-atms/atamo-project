@@ -22,7 +22,7 @@ Key ID:
 
 331109D8AFF8B090
 
-Project email (fill later):
+Project email: security@atamo-atms.org:
 
 <>
 
