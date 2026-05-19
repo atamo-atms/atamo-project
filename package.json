@@ -1,11 +1,19 @@
 {
   "name": "@atamo-atms/atamo-project",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ATAMO protocol smart contracts, governance, participation vault, and deployment infrastructure.",
   "main": "index.js",
   "private": false,
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atamo-atms/atamo-project.git"
+  },
+  "homepage": "https://github.com/atamo-atms/atamo-project",
+  "bugs": {
+    "url": "https://github.com/atamo-atms/atamo-project/issues"
   },
   "scripts": {
     "compile": "hardhat compile",
