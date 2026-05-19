@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1300" height="900" viewBox="0 0 1300 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">ATAMO SecureToken Upgrade Flow</title>
+  <desc id="desc">Token upgrade flow showing Safe authorization, Timelock scheduling, requestUpgrade, approveUpgrade, and upgrade execution for the SecureToken proxy.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #0b1020; }
+      .box { fill: #121a33; stroke: #3b4d78; stroke-width: 2; }
+      .box-safe { fill: #2a2614; stroke: #b89b4b; stroke-width: 2; }
+      .box-timelock { fill: #13223a; stroke: #5a8fd8; stroke-width: 2; }
+      .box-token { fill: #143326; stroke: #63b88e; stroke-width: 2; }
+      .box-warn { fill: #2b1b28; stroke: #a45f7a; stroke-width: 2; }
+      .title { fill: #ffffff; font-family: Arial, sans-serif; font-size: 34px; font-weight: 700; }
+      .subtitle { fill: #c8d3f5; font-family: Arial, sans-serif; font-size: 16px; }
+      .label { fill: #ffffff; font-family: Arial, sans-serif; font-size: 20px; font-weight: 700; }
+      .small { fill: #d8e0ff; font-family: Arial, sans-serif; font-size: 14px; }
+      .tiny { fill: #aebbe4; font-family: Arial, sans-serif; font-size: 12px; }
+      .code { fill: #9ee6c9; font-family: "Courier New", monospace; font-size: 12px; }
+      .warn { fill: #f6c177; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      .yes { fill: #8ff0bd; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      .arrow { stroke: #8fb3ff; stroke-width: 3; fill: none; marker-end: url(#arrowHead); }
+      .arrow-wait { stroke: #f6c177; stroke-width: 3; fill: none; marker-end: url(#arrowHeadWait); stroke-dasharray: 8 7; }
+      .divider { stroke: #314166; stroke-width: 2; }
+    </style>
+
+    <marker id="arrowHead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#8fb3ff"/>
+    </marker>
+    <marker id="arrowHeadWait" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#f6c177"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1300" height="900"/>
+
+  <text class="title" x="650" y="55" text-anchor="middle">ATAMO SecureToken Upgrade Flow</text>
+  <text class="subtitle" x="650" y="83" text-anchor="middle">Token upgrades require Safe approval, Timelock delay, explicit upgrade approval, and UUPS authorization</text>
+
+  <rect class="box-warn" x="70" y="130" width="270" height="150" rx="18"/>
+  <text class="label" x="205" y="165" text-anchor="middle">1. Deploy New Token</text>
+  <text class="label" x="205" y="185" text-anchor="middle">Implementation</text>
+  <text class="small" x="205" y="215" text-anchor="middle">Review source, bytecode, compiler</text>
+  <text class="small" x="205" y="237" text-anchor="middle">Run storage validation</text>
+  <text class="code" x="205" y="262" text-anchor="middle">npm run validate:token</text>
+
+  <rect class="box-safe" x="390" y="130" width="270" height="130" rx="18"/>
+  <text class="label" x="525" y="165" text-anchor="middle">2. Safe Authorizes Request</text>
+  <text class="code" x="525" y="192" text-anchor="middle">0xe3b72bdb899364ce86949746D31CCba5f384b949</text>
+  <text class="small" x="525" y="220" text-anchor="middle">2-of-3 approval required</text>
+  <text class="small" x="525" y="242" text-anchor="middle">Schedules requestUpgrade via Timelock</text>
+
+  <rect class="box-timelock" x="710" y="130" width="270" height="130" rx="18"/>
+  <text class="label" x="845" y="165" text-anchor="middle">3. Timelock Delay</text>
+  <text class="code" x="845" y="192" text-anchor="middle">0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8</text>
+  <text class="small" x="845" y="220" text-anchor="middle">Operation must be scheduled</text>
+  <text class="warn" x="845" y="242" text-anchor="middle">Minimum delay: 48 hours</text>
+
+  <rect class="box-token" x="1030" y="130" width="220" height="130" rx="18"/>
+  <text class="label" x="1140" y="165" text-anchor="middle">4. requestUpgrade</text>
+  <text class="small" x="1140" y="195" text-anchor="middle">Timelock calls token</text>
+  <text class="code" x="1140" y="220" text-anchor="middle">requestUpgrade(commitHash)</text>
+  <text class="small" x="1140" y="242" text-anchor="middle">Commit recorded</text>
+
+  <rect class="box-safe" x="390" y="350" width="270" height="145" rx="18"/>
+  <text class="label" x="525" y="385" text-anchor="middle">5. Safe Authorizes Approval</text>
+  <text class="small" x="525" y="415" text-anchor="middle">Schedules approval operation</text>
+  <text class="small" x="525" y="437" text-anchor="middle">Review new implementation, secret, nonce</text>
+  <text class="warn" x="525" y="465" text-anchor="middle">Nonce must never be reused</text>
+
+  <rect class="box-timelock" x="710" y="350" width="270" height="145" rx="18"/>
+  <text class="label" x="845" y="385" text-anchor="middle">6. Timelock Delay</text>
+  <text class="small" x="845" y="415" text-anchor="middle">Approval operation waits delay</text>
+  <text class="small" x="845" y="437" text-anchor="middle">Visible on-chain before execution</text>
+  <text class="warn" x="845" y="465" text-anchor="middle">Minimum delay: 48 hours</text>
+
+  <rect class="box-token" x="1030" y="350" width="220" height="145" rx="18"/>
+  <text class="label" x="1140" y="385" text-anchor="middle">7. approveUpgrade</text>
+  <text class="small" x="1140" y="415" text-anchor="middle">Timelock calls token</text>
+  <text class="code" x="1140" y="440" text-anchor="middle">approveUpgrade(...)</text>
+  <text class="yes" x="1140" y="466" text-anchor="middle">Implementation approved</text>
+
+  <rect class="box-safe" x="390" y="585" width="270" height="145" rx="18"/>
+  <text class="label" x="525" y="620" text-anchor="middle">8. Safe Authorizes Upgrade</text>
+  <text class="small" x="525" y="650" text-anchor="middle">Schedules final upgrade call</text>
+  <text class="small" x="525" y="672" text-anchor="middle">Target: SecureToken Proxy</text>
+  <text class="code" x="525" y="698" text-anchor="middle">upgradeTo / upgradeToAndCall</text>
+
+  <rect class="box-timelock" x="710" y="585" width="270" height="145" rx="18"/>
+  <text class="label" x="845" y="620" text-anchor="middle">9. Timelock Executes</text>
+  <text class="small" x="845" y="650" text-anchor="middle">After delay, Timelock calls token proxy</text>
+  <text class="small" x="845" y="672" text-anchor="middle">UUPS authorization checks Timelock path</text>
+  <text class="warn" x="845" y="698" text-anchor="middle">No direct EOA upgrade path</text>
+
+  <rect class="box-token" x="1030" y="585" width="220" height="145" rx="18"/>
+  <text class="label" x="1140" y="620" text-anchor="middle">10. Token Upgraded</text>
+  <text class="code" x="1140" y="647" text-anchor="middle">0x225b1fB9...</text>
+  <text class="small" x="1140" y="675" text-anchor="middle">Proxy remains same</text>
+  <text class="small" x="1140" y="697" text-anchor="middle">Implementation changes</text>
+
+  <!-- arrows -->
+  <path class="arrow" d="M340 205 L390 205"/>
+  <path class="arrow" d="M660 205 L710 205"/>
+  <path class="arrow-wait" d="M980 205 L1030 205"/>
+
+  <path class="arrow" d="M1140 260 C1150 315 525 300 525 350"/>
+  <path class="arrow" d="M660 423 L710 423"/>
+  <path class="arrow-wait" d="M980 423 L1030 423"/>
+
+  <path class="arrow" d="M1140 495 C1140 555 525 535 525 585"/>
+  <path class="arrow" d="M660 657 L710 657"/>
+  <path class="arrow-wait" d="M980 657 L1030 657"/>
+
+  <line class="divider" x1="70" y1="805" x2="1250" y2="805"/>
+  <text class="subtitle" x="650" y="835" text-anchor="middle">Invariant: SecureToken proxy stays user-facing • token owner and timelock pointer remain Timelock Proxy • supply cap must remain enforced</text>
+  <text class="tiny" x="650" y="865" text-anchor="middle">Official ATMS token proxy: 0x38604c42c16e29BbFbc5479668453f18cB6cf335</text>
+</svg>

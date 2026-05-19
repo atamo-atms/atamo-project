@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="900" viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">ATAMO Governance Architecture</title>
+  <desc id="desc">Architecture diagram showing users, Participation Vault, Safe multisig, TokenActionRecorder, Timelock proxy, SecureToken proxy, and implementations.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #0b1020; }
+      .panel { fill: #121a33; stroke: #314166; stroke-width: 2; }
+      .panel-soft { fill: #16213f; stroke: #3b4d78; stroke-width: 2; }
+      .title { fill: #ffffff; font-family: Arial, sans-serif; font-size: 34px; font-weight: 700; }
+      .subtitle { fill: #c8d3f5; font-family: Arial, sans-serif; font-size: 16px; }
+      .label { fill: #ffffff; font-family: Arial, sans-serif; font-size: 22px; font-weight: 700; }
+      .small { fill: #d8e0ff; font-family: Arial, sans-serif; font-size: 14px; }
+      .tiny { fill: #aebbe4; font-family: Arial, sans-serif; font-size: 12px; }
+      .address { fill: #9ee6c9; font-family: "Courier New", monospace; font-size: 12px; }
+      .arrow { stroke: #8fb3ff; stroke-width: 3; fill: none; marker-end: url(#arrowHead); }
+      .arrow-soft { stroke: #6dd6b8; stroke-width: 3; fill: none; marker-end: url(#arrowHeadSoft); stroke-dasharray: 8 7; }
+      .note { fill: #f6c177; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      .divider { stroke: #314166; stroke-width: 2; }
+    </style>
+
+    <marker id="arrowHead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#8fb3ff"/>
+    </marker>
+
+    <marker id="arrowHeadSoft" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#6dd6b8"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="900"/>
+
+  <text class="title" x="600" y="60" text-anchor="middle">ATAMO Governance Architecture</text>
+  <text class="subtitle" x="600" y="88" text-anchor="middle">Safe multisig → TokenActionRecorder → Timelock → SecureToken, with separate Participation Vault layer</text>
+
+  <rect class="panel-soft" x="90" y="140" width="300" height="125" rx="18"/>
+  <text class="label" x="240" y="178" text-anchor="middle">Users</text>
+  <text class="small" x="240" y="205" text-anchor="middle">Hold, transfer, stake, signal,</text>
+  <text class="small" x="240" y="225" text-anchor="middle">create proposals, support proposals</text>
+
+  <rect class="panel-soft" x="90" y="345" width="300" height="160" rx="18"/>
+  <text class="label" x="240" y="383" text-anchor="middle">ATMSParticipationVault</text>
+  <text class="address" x="240" y="410" text-anchor="middle">0x01273Ef57CE09C4Aa615E3bd95eF2b9DD54fd0E4</text>
+  <text class="small" x="240" y="440" text-anchor="middle">Staking lots • rewards • signals</text>
+  <text class="small" x="240" y="462" text-anchor="middle">Proposal creation and support tracking</text>
+  <text class="note" x="240" y="490" text-anchor="middle">Does not execute token admin actions</text>
+
+  <rect class="panel" x="450" y="140" width="300" height="145" rx="18"/>
+  <text class="label" x="600" y="178" text-anchor="middle">ATAMO Custodian Safe</text>
+  <text class="address" x="600" y="205" text-anchor="middle">0xe3b72bdb899364ce86949746D31CCba5f384b949</text>
+  <text class="small" x="600" y="235" text-anchor="middle">2-of-3 multisignature authority</text>
+  <text class="note" x="600" y="263" text-anchor="middle">Governance root</text>
+
+  <rect class="panel" x="450" y="345" width="300" height="150" rx="18"/>
+  <text class="label" x="600" y="383" text-anchor="middle">TokenActionRecorder</text>
+  <text class="address" x="600" y="410" text-anchor="middle">0xAA7152784479Ed53147A12514602968327c9965E</text>
+  <text class="small" x="600" y="440" text-anchor="middle">Records governance metadata</text>
+  <text class="small" x="600" y="462" text-anchor="middle">Target • calldata • predecessor • salt</text>
+  <text class="note" x="600" y="490" text-anchor="middle">Recorder only, not executor</text>
+
+  <rect class="panel" x="810" y="345" width="300" height="170" rx="18"/>
+  <text class="label" x="960" y="383" text-anchor="middle">Timelock Proxy</text>
+  <text class="address" x="960" y="410" text-anchor="middle">0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8</text>
+  <text class="small" x="960" y="440" text-anchor="middle">Schedules and executes delayed actions</text>
+  <text class="small" x="960" y="462" text-anchor="middle">Minimum delay: 48 hours</text>
+  <text class="small" x="960" y="484" text-anchor="middle">Grace period: 60 days</text>
+
+  <rect class="panel-soft" x="810" y="565" width="300" height="100" rx="18"/>
+  <text class="label" x="960" y="600" text-anchor="middle">Timelock Implementation</text>
+  <text class="address" x="960" y="627" text-anchor="middle">0xb0d8dc6a08Cb4F93a795c53867ac990C8ce4B0E0</text>
+  <text class="small" x="960" y="650" text-anchor="middle">Logic behind Timelock proxy</text>
+
+  <rect class="panel" x="450" y="620" width="300" height="155" rx="18"/>
+  <text class="label" x="600" y="658" text-anchor="middle">SecureToken Proxy</text>
+  <text class="address" x="600" y="685" text-anchor="middle">0x38604c42c16e29BbFbc5479668453f18cB6cf335</text>
+  <text class="small" x="600" y="715" text-anchor="middle">Official user-facing ATMS token</text>
+  <text class="small" x="600" y="737" text-anchor="middle">ERC-20 • capped supply • pause control</text>
+  <text class="note" x="600" y="762" text-anchor="middle">Users interact with proxy, not implementation</text>
+
+  <rect class="panel-soft" x="90" y="620" width="300" height="125" rx="18"/>
+  <text class="label" x="240" y="658" text-anchor="middle">SecureToken Implementation</text>
+  <text class="address" x="240" y="685" text-anchor="middle">0xD0E06380aF1927c5d929625406d7E9896a80C09c</text>
+  <text class="small" x="240" y="715" text-anchor="middle">Token logic and UUPS authorization</text>
+
+  <path class="arrow-soft" d="M240 265 L240 345"/>
+  <text class="tiny" x="260" y="315">stake / propose / support</text>
+
+  <path class="arrow" d="M600 285 L600 345"/>
+  <text class="tiny" x="618" y="322">Safe-only recording</text>
+
+  <path class="arrow" d="M750 420 L810 420"/>
+  <text class="tiny" x="780" y="380" text-anchor="middle">schedule / execute</text>
+
+  <path class="arrow" d="M960 515 C960 575 750 575 690 620"/>
+  <text class="tiny" x="855" y="555" text-anchor="middle">privileged calls</text>
+
+  <path class="arrow-soft" d="M450 697 L390 697"/>
+  <text class="tiny" x="420" y="640" text-anchor="middle">delegates to logic</text>
+
+  <path class="arrow-soft" d="M960 515 L960 565"/>
+  <text class="tiny" x="980" y="545">proxy delegates</text>
+
+  <line class="divider" x1="70" y1="815" x2="1130" y2="815"/>
+  <text class="subtitle" x="600" y="845" text-anchor="middle">Control invariant: Safe owns Timelock • Timelock owns SecureToken • Participation Vault cannot mint, pause, or upgrade the token</text>
+  <text class="tiny" x="600" y="872" text-anchor="middle">Official ATMS token address: 0x38604c42c16e29BbFbc5479668453f18cB6cf335</text>
+</svg>

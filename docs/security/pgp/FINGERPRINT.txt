@@ -1,0 +1,15 @@
+ATAMO Official OpenPGP Fingerprint
+
+Primary Fingerprint:
+
+7FF6 8D4A 2A54 F8CC 8641  E880 A4C7 575F 79C4 E1AC
+
+Purpose:
+- release signing
+- deployment manifests
+- governance notices
+- reproducible build verification
+- git tag signing
+
+Official website:
+https://www.atamo-atms.org

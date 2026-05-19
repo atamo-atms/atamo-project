@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1400" height="980" viewBox="0 0 1400 980" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">ATAMO Authority Boundaries</title>
+  <desc id="desc">Diagram showing ATAMO authority boundaries, including users, Participation Vault, Vault Controller, TokenActionRecorder, Safe multisig, Timelock, SecureToken proxy, and implementations.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #0b1020; }
+      .section { fill: #0f1730; stroke: #2b3b64; stroke-width: 2; }
+      .box { fill: #131d3a; stroke: #405684; stroke-width: 2; }
+      .box-soft { fill: #172642; stroke: #47705f; stroke-width: 2; }
+      .box-alert { fill: #2b1b28; stroke: #a45f7a; stroke-width: 2; }
+      .box-safe { fill: #2a2614; stroke: #b89b4b; stroke-width: 2; }
+      .box-controller { fill: #20213f; stroke: #9d8cff; stroke-width: 2; }
+      .title { fill: #ffffff; font-family: Arial, sans-serif; font-size: 34px; font-weight: 700; }
+      .subtitle { fill: #c8d3f5; font-family: Arial, sans-serif; font-size: 16px; }
+      .section-title { fill: #ffffff; font-family: Arial, sans-serif; font-size: 20px; font-weight: 700; }
+      .label { fill: #ffffff; font-family: Arial, sans-serif; font-size: 20px; font-weight: 700; }
+      .small { fill: #d8e0ff; font-family: Arial, sans-serif; font-size: 14px; }
+      .tiny { fill: #aebbe4; font-family: Arial, sans-serif; font-size: 12px; }
+      .code { fill: #9ee6c9; font-family: "Courier New", monospace; font-size: 12px; }
+      .yes { fill: #8ff0bd; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      .no { fill: #ff9bb1; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      .warn { fill: #f6c177; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      .arrow { stroke: #8fb3ff; stroke-width: 3; fill: none; marker-end: url(#arrowHead); }
+      .arrow-soft { stroke: #6dd6b8; stroke-width: 3; fill: none; marker-end: url(#arrowHeadSoft); stroke-dasharray: 8 7; }
+      .arrow-controller { stroke: #b7a6ff; stroke-width: 3; fill: none; marker-end: url(#arrowHeadController); }
+      .blocked { stroke: #ff7b9b; stroke-width: 3; fill: none; stroke-dasharray: 8 6; marker-end: url(#blockedHead); }
+      .divider { stroke: #33466f; stroke-width: 2; }
+    </style>
+
+    <marker id="arrowHead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#8fb3ff"/>
+    </marker>
+
+    <marker id="arrowHeadSoft" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#6dd6b8"/>
+    </marker>
+
+    <marker id="arrowHeadController" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#b7a6ff"/>
+    </marker>
+
+    <marker id="blockedHead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#ff7b9b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1400" height="980"/>
+
+  <text class="title" x="700" y="55" text-anchor="middle">ATAMO Authority Boundaries</text>
+  <text class="subtitle" x="700" y="83" text-anchor="middle">Participation does not equal execution power • Controller has limited vault lifecycle powers • Token admin actions still require Safe + Timelock</text>
+
+  <!-- Layer containers -->
+  <rect class="section" x="35" y="120" width="330" height="750" rx="20"/>
+  <text class="section-title" x="200" y="155" text-anchor="middle">Participation Boundary</text>
+
+  <rect class="section" x="395" y="120" width="300" height="750" rx="20"/>
+  <text class="section-title" x="545" y="155" text-anchor="middle">Vault Controller Boundary</text>
+
+  <rect class="section" x="725" y="120" width="300" height="750" rx="20"/>
+  <text class="section-title" x="875" y="155" text-anchor="middle">Governance Authorization</text>
+
+  <rect class="section" x="1055" y="120" width="310" height="750" rx="20"/>
+  <text class="section-title" x="1210" y="155" text-anchor="middle">Execution / Token Boundary</text>
+
+  <!-- Users -->
+  <rect class="box-soft" x="60" y="190" width="280" height="125" rx="18"/>
+  <text class="label" x="200" y="225" text-anchor="middle">Users</text>
+  <text class="small" x="200" y="253" text-anchor="middle">Can hold and transfer ATMS</text>
+  <text class="small" x="200" y="275" text-anchor="middle">Can stake, signal, create proposals</text>
+  <text class="no" x="200" y="300" text-anchor="middle">Cannot mint, pause, or upgrade token</text>
+
+  <!-- Vault -->
+  <rect class="box-soft" x="60" y="380" width="280" height="210" rx="18"/>
+  <text class="label" x="200" y="415" text-anchor="middle">ATMSParticipationVault</text>
+  <text class="code" x="200" y="440" text-anchor="middle">0x01273Ef57CE09C4Aa615E3bd95eF2b9DD54fd0E4</text>
+  <text class="yes" x="200" y="470" text-anchor="middle">Can track stake, rewards, proposals</text>
+  <text class="yes" x="200" y="492" text-anchor="middle">Can track support and execution links</text>
+  <text class="small" x="200" y="516" text-anchor="middle">Max active lots: 5</text>
+  <text class="small" x="200" y="538" text-anchor="middle">Support window: 1 to 180 days</text>
+  <text class="no" x="200" y="566" text-anchor="middle">Cannot execute token admin actions</text>
+
+  <!-- Participation meaning -->
+  <rect class="box-soft" x="60" y="650" width="280" height="125" rx="18"/>
+  <text class="label" x="200" y="685" text-anchor="middle">Participation Meaning</text>
+  <text class="small" x="200" y="713" text-anchor="middle">Signals and support are</text>
+  <text class="small" x="200" y="735" text-anchor="middle">coordination records,</text>
+  <text class="warn" x="200" y="759" text-anchor="middle">not direct execution authority</text>
+
+ <!-- Controller -->
+  <rect class="box-controller" x="420" y="190" width="250" height="270" rx="18"/>
+  <text class="label" x="545" y="225" text-anchor="middle">Vault Controller</text>
+  <text class="small" x="545" y="252" text-anchor="middle">Participation Vault:</text>
+  <text class="code" x="545" y="274" text-anchor="middle">0x01273Ef57CE09C4Aa615E3bd95eF2b9DD54fd0E4</text>
+  <text class="small" x="545" y="302" text-anchor="middle">Controller returned by:</text>
+  <text class="code" x="545" y="324" text-anchor="middle">vault.controller()</text>
+  <text class="warn" x="545" y="352" text-anchor="middle">Verify controller on-chain before publishing</text>
+  <text class="yes" x="545" y="382" text-anchor="middle">Can expire / cancel proposals</text>
+  <text class="yes" x="545" y="404" text-anchor="middle">Can link / mark executed</text>
+  <text class="yes" x="545" y="426" text-anchor="middle">Can recover foreign tokens</text>
+  <text class="no" x="545" y="448" text-anchor="middle">Cannot recover ATMS token</text>
+
+  <!-- Controller limitations -->
+  <rect class="box-alert" x="420" y="485" width="250" height="170" rx="18"/>
+  <text class="label" x="545" y="520" text-anchor="middle">Controller Limits</text>
+  <text class="no" x="545" y="550" text-anchor="middle">No mint authority</text>
+  <text class="no" x="545" y="572" text-anchor="middle">No pause / unpause authority</text>
+  <text class="no" x="545" y="594" text-anchor="middle">No token upgrade authority</text>
+  <text class="no" x="545" y="616" text-anchor="middle">No Timelock execution bypass</text>
+  <text class="small" x="545" y="640" text-anchor="middle">Only vault lifecycle/admin helpers</text>
+
+  <!-- Controller note -->
+  <rect class="box-controller" x="420" y="700" width="250" height="90" rx="18"/>
+  <text class="label" x="545" y="735" text-anchor="middle">Controller Role</text>
+  <text class="small" x="545" y="762" text-anchor="middle">Proposal status management</text>
+  <text class="small" x="545" y="782" text-anchor="middle">and foreign-token recovery only</text>
+
+  <!-- Safe -->
+  <rect class="box-safe" x="750" y="190" width="250" height="150" rx="18"/>
+  <text class="label" x="875" y="225" text-anchor="middle">ATAMO Custodian Safe</text>
+  <text class="code" x="875" y="250" text-anchor="middle">0xe3b72bdb899364ce86949746D31CCba5f384b949</text>
+  <text class="yes" x="875" y="280" text-anchor="middle">Can authorize governance actions</text>
+  <text class="small" x="875" y="302" text-anchor="middle">2-of-3 approval required</text>
+  <text class="warn" x="875" y="324" text-anchor="middle">Root governance authority</text>
+
+  <!-- Recorder -->
+  <rect class="box" x="750" y="420" width="250" height="165" rx="18"/>
+  <text class="label" x="875" y="455" text-anchor="middle">TokenActionRecorder</text>
+  <text class="code" x="875" y="480" text-anchor="middle">0xAA7152784479Ed53147A12514602968327c9965E</text>
+  <text class="yes" x="875" y="510" text-anchor="middle">Can record governance metadata</text>
+  <text class="small" x="875" y="532" text-anchor="middle">target • calldata • salt • delay</text>
+  <text class="no" x="875" y="560" text-anchor="middle">Cannot execute recorded actions</text>
+
+  <!-- Authorization limitation -->
+  <rect class="box-alert" x="750" y="650" width="250" height="115" rx="18"/>
+  <text class="label" x="875" y="685" text-anchor="middle">Authorization Limit</text>
+  <text class="small" x="875" y="713" text-anchor="middle">Safe approval is not final execution</text>
+  <text class="warn" x="875" y="737" text-anchor="middle">Timelock delay still required</text>
+
+  <!-- Timelock -->
+  <rect class="box" x="1080" y="190" width="260" height="185" rx="18"/>
+  <text class="label" x="1210" y="225" text-anchor="middle">Timelock Proxy</text>
+  <text class="code" x="1210" y="250" text-anchor="middle">0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8</text>
+  <text class="yes" x="1210" y="280" text-anchor="middle">Can schedule and execute actions</text>
+  <text class="small" x="1210" y="302" text-anchor="middle">after minimum delay</text>
+  <text class="small" x="1210" y="324" text-anchor="middle">minDelay: 48h • grace: 60d</text>
+  <text class="warn" x="1210" y="350" text-anchor="middle">Owner: ATAMO Custodian Safe</text>
+
+  <!-- Token proxy -->
+  <rect class="box" x="1080" y="440" width="260" height="185" rx="18"/>
+  <text class="label" x="1210" y="475" text-anchor="middle">SecureToken Proxy</text>
+  <text class="code" x="1210" y="500" text-anchor="middle">0x38604c42c16e29BbFbc5479668453f18cB6cf335</text>
+  <text class="yes" x="1210" y="530" text-anchor="middle">Mint only if Timelock calls</text>
+  <text class="yes" x="1210" y="552" text-anchor="middle">Pause only if Timelock calls</text>
+  <text class="warn" x="1210" y="580" text-anchor="middle">Supply cap: 200,000,000 ATMS</text>
+  <text class="small" x="1210" y="602" text-anchor="middle">Owner + timelock: Timelock Proxy</text>
+
+  <!-- Implementation -->
+  <rect class="box" x="1080" y="685" width="260" height="95" rx="18"/>
+  <text class="label" x="1210" y="720" text-anchor="middle">Implementations</text>
+  <text class="small" x="1210" y="748" text-anchor="middle">Logic only behind proxies</text>
+  <text class="no" x="1210" y="770" text-anchor="middle">Not user-facing token addresses</text>
+
+  <!-- Arrows -->
+  <path class="arrow-soft" d="M200 315 L200 380"/>
+  <text class="tiny" x="220" y="350">stake / signal / support</text>
+
+  <path class="arrow-controller" d="M420 310 C380 330 360 405 340 450"/>
+  <text class="tiny" x="392" y="363" text-anchor="middle">controller-only vault calls</text>
+
+  <path class="arrow-soft" d="M340 495 C500 690 700 585 750 535"/>
+  <text class="tiny" x="560" y="675" text-anchor="middle">proposal coordination data only</text>
+
+  <path class="arrow" d="M875 340 L875 420"/>
+  <text class="tiny" x="895" y="385">record action metadata</text>
+
+  <path class="arrow" d="M1000 500 C1050 500 1040 290 1080 290"/>
+  <text class="tiny" x="1042" y="385" text-anchor="middle">schedule / execute</text>
+
+  <path class="arrow" d="M1210 375 L1210 440"/>
+  <text class="tiny" x="1230" y="410">delayed privileged call</text>
+
+  <path class="arrow-soft" d="M1210 625 L1210 685"/>
+  <text class="tiny" x="1230" y="660">proxy delegates</text>
+
+  <!-- blocked bypass arrows -->
+  <path class="blocked" d="M340 540 C650 920 1010 770 1080 560"/>
+  <text class="no" x="710" y="840" text-anchor="middle">Blocked boundary: Users / Vault cannot directly mint, pause, unpause, upgrade, or execute Timelock operations</text>
+
+  <path class="blocked" d="M670 570 C820 835 1060 735 1080 585"/>
+  <text class="no" x="850" y="810" text-anchor="middle">Controller cannot bypass Safe + Timelock or execute token admin powers</text>
+
+  <path class="blocked" d="M1000 560 C1070 650 1080 640 1080 585"/>
+  <text class="no" x="1035" y="640" text-anchor="middle">Recorder cannot execute</text>
+
+  <!-- Bottom invariant -->
+  <line class="divider" x1="60" y1="890" x2="1340" y2="890"/>
+  <text class="subtitle" x="700" y="918" text-anchor="middle">Authority invariant: Controller manages vault lifecycle only • Safe authorizes • Timelock delays • Token enforces supply cap and permissions</text>
+</svg>

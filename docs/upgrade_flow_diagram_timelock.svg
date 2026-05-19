@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1300" height="900" viewBox="0 0 1300 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">ATAMO Timelock Upgrade Flow</title>
+  <desc id="desc">Timelock upgrade flow showing Safe authorization, Timelock scheduling, delayed self-call execution, and UUPS self-authorization.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #0b1020; }
+      .box { fill: #121a33; stroke: #3b4d78; stroke-width: 2; }
+      .box-safe { fill: #2a2614; stroke: #b89b4b; stroke-width: 2; }
+      .box-timelock { fill: #13223a; stroke: #5a8fd8; stroke-width: 2; }
+      .box-impl { fill: #143326; stroke: #63b88e; stroke-width: 2; }
+      .box-warn { fill: #2b1b28; stroke: #a45f7a; stroke-width: 2; }
+      .title { fill: #ffffff; font-family: Arial, sans-serif; font-size: 34px; font-weight: 700; }
+      .subtitle { fill: #c8d3f5; font-family: Arial, sans-serif; font-size: 16px; }
+      .label { fill: #ffffff; font-family: Arial, sans-serif; font-size: 20px; font-weight: 700; }
+      .small { fill: #d8e0ff; font-family: Arial, sans-serif; font-size: 14px; }
+      .tiny { fill: #aebbe4; font-family: Arial, sans-serif; font-size: 12px; }
+      .code { fill: #9ee6c9; font-family: "Courier New", monospace; font-size: 12px; }
+      .warn { fill: #f6c177; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      .yes { fill: #8ff0bd; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      .no { fill: #ff9bb1; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      .arrow { stroke: #8fb3ff; stroke-width: 3; fill: none; marker-end: url(#arrowHead); }
+      .arrow-wait { stroke: #f6c177; stroke-width: 3; fill: none; marker-end: url(#arrowHeadWait); stroke-dasharray: 8 7; }
+      .arrow-self { stroke: #6dd6b8; stroke-width: 3; fill: none; marker-end: url(#arrowHeadSelf); }
+      .blocked { stroke: #ff7b9b; stroke-width: 3; fill: none; stroke-dasharray: 8 6; marker-end: url(#blockedHead); }
+      .divider { stroke: #314166; stroke-width: 2; }
+    </style>
+
+    <marker id="arrowHead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#8fb3ff"/>
+    </marker>
+    <marker id="arrowHeadWait" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#f6c177"/>
+    </marker>
+    <marker id="arrowHeadSelf" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#6dd6b8"/>
+    </marker>
+    <marker id="blockedHead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#ff7b9b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1300" height="900"/>
+
+  <text class="title" x="650" y="55" text-anchor="middle">ATAMO Timelock Upgrade Flow</text>
+  <text class="subtitle" x="650" y="83" text-anchor="middle">Timelock upgrades require Safe scheduling, delayed Timelock self-call, and UUPS authorization through self-execution</text>
+
+  <rect class="box-warn" x="70" y="135" width="390" height="145" rx="18"/>
+  <text class="label" x="265" y="170" text-anchor="middle">1. Deploy New Timelock Implementation</text>
+  <text class="small" x="265" y="200" text-anchor="middle">Review source, bytecode, compiler</text>
+  <text class="small" x="265" y="222" text-anchor="middle">Validate storage compatibility</text>
+  <text class="code" x="265" y="248" text-anchor="middle">npm run validate:timelock</text>
+
+  <rect class="box-safe" x="515" y="135" width="280" height="145" rx="18"/>
+  <text class="label" x="655" y="170" text-anchor="middle">2. Safe Authorizes Self-Call</text>
+  <text class="code" x="655" y="197" text-anchor="middle">0xe3b72bdb899364ce86949746D31CCba5f384b949</text>
+  <text class="small" x="655" y="225" text-anchor="middle">2-of-3 approval required</text>
+  <text class="small" x="655" y="247" text-anchor="middle">Target must be Timelock Proxy itself</text>
+
+  <rect class="box-timelock" x="850" y="135" width="280" height="145" rx="18"/>
+  <text class="label" x="990" y="170" text-anchor="middle">3. Schedule Operation</text>
+  <text class="code" x="990" y="197" text-anchor="middle">Timelock.schedule(...)</text>
+  <text class="small" x="990" y="225" text-anchor="middle">target = Timelock Proxy</text>
+  <text class="small" x="990" y="247" text-anchor="middle">data = upgrade calldata</text>
+
+  <rect class="box-timelock" x="405" y="380" width="280" height="145" rx="18"/>
+  <text class="label" x="545" y="415" text-anchor="middle">4. Mandatory Delay</text>
+  <text class="small" x="545" y="445" text-anchor="middle">Operation publicly visible</text>
+  <text class="warn" x="545" y="470" text-anchor="middle">Minimum delay: 48 hours</text>
+  <text class="small" x="545" y="493" text-anchor="middle">Can be cancelled before execution</text>
+
+  <rect class="box-safe" x="740" y="380" width="280" height="145" rx="18"/>
+  <text class="label" x="880" y="415" text-anchor="middle">5. Safe Executes Operation</text>
+  <text class="small" x="880" y="445" text-anchor="middle">After delay, Safe calls execute</text>
+  <text class="code" x="880" y="470" text-anchor="middle">Timelock.execute(...)</text>
+  <text class="small" x="880" y="493" text-anchor="middle">Timelock performs internal call</text>
+
+  <rect class="box-timelock" x="1070" y="380" width="180" height="145" rx="18"/>
+  <text class="label" x="1160" y="415" text-anchor="middle">6. Self-Call</text>
+  <text class="small" x="1160" y="445" text-anchor="middle">Timelock calls itself</text>
+  <text class="code" x="1160" y="470" text-anchor="middle">target = self</text>
+  <text class="yes" x="1160" y="493" text-anchor="middle">Authorization passes</text>
+
+  <rect class="box-impl" x="405" y="630" width="280" height="145" rx="18"/>
+  <text class="label" x="545" y="665" text-anchor="middle">7. UUPS Upgrade Authorized</text>
+  <text class="small" x="545" y="695" text-anchor="middle">Only successful Timelock self-execution</text>
+  <text class="small" x="545" y="717" text-anchor="middle">can authorize upgrade</text>
+  <text class="no" x="545" y="745" text-anchor="middle">Direct external upgrade rejected</text>
+
+  <rect class="box-timelock" x="740" y="630" width="280" height="145" rx="18"/>
+  <text class="label" x="880" y="665" text-anchor="middle">8. Timelock Proxy Upgraded</text>
+  <text class="code" x="880" y="692" text-anchor="middle">0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8</text>
+  <text class="small" x="880" y="720" text-anchor="middle">Proxy address remains same</text>
+  <text class="small" x="880" y="742" text-anchor="middle">Implementation changes</text>
+
+  <rect class="box-warn" x="1070" y="630" width="180" height="145" rx="18"/>
+  <text class="label" x="1160" y="665" text-anchor="middle">9. Verify State</text>
+  <text class="small" x="1160" y="695" text-anchor="middle">Safe still owns Timelock</text>
+  <text class="small" x="1160" y="717" text-anchor="middle">Delay preserved</text>
+  <text class="small" x="1160" y="739" text-anchor="middle">Scheduling works</text>
+
+  <!-- arrows -->
+  <path class="arrow" d="M460 207 L515 207"/>
+  <path class="arrow" d="M795 207 L850 207"/>
+  <path class="arrow-wait" d="M880 280 C880 335 545 325 545 380"/>
+  <path class="arrow" d="M685 452 L740 452"/>
+  <path class="arrow-self" d="M1020 452 L1070 452"/>
+  <path class="arrow-self" d="M1160 525 C1160 600 545 570 545 630"/>
+  <path class="arrow" d="M685 702 L740 702"/>
+  <path class="arrow" d="M1020 702 L1070 702"/>
+
+  <!-- blocked direct path -->
+  <path class="blocked" d="M210 280 C210 610 340 720 405 720"/>
+  <text class="no" x="245" y="590" text-anchor="middle">No direct EOA / external upgrade path</text>
+
+  <line class="divider" x1="70" y1="815" x2="1250" y2="815"/>
+  <text class="subtitle" x="650" y="845" text-anchor="middle">Invariant: Timelock proxy address remains the governance execution layer • owner remains Safe • token remains owned by Timelock</text>
+  <text class="tiny" x="650" y="875" text-anchor="middle">Timelock proxy: 0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8</text>
+</svg>

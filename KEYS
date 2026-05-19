@@ -1,0 +1,130 @@
+ATAMO Trusted Release Signing Keys
+=================================
+
+This file lists the OpenPGP keys authorized to sign official ATAMO
+releases, deployment statements, release manifests, and verification
+documents.
+
+Users should verify the fingerprint of the signing key before trusting
+any signed artifacts.
+
+---------------------------------------------------------------------
+
+Primary ATAMO Release Signing Key
+
+Name:
+ATAMO Security
+
+Purpose:
+Official release signing authority
+
+Email:
+security@atamo-atms.org
+
+Fingerprint:
+
+    7FF6 8D4A 2A54 F8CC 8641 E880 A4C7 575F 79C4 E1AC
+
+Compact fingerprint:
+
+    7FF68D4A2A54F8CC8641E880A4C7575F79C4E1AC
+
+Long Key ID:
+
+    A4C7575F79C4E1AC
+
+---------------------------------------------------------------------
+
+Verification Instructions
+
+Import the public key:
+
+    gpg --import atamo-release-key-public.asc
+
+Verify the fingerprint:
+
+    gpg --fingerprint A4C7575F79C4E1AC
+
+Expected fingerprint:
+
+    7FF6 8D4A 2A54 F8CC 8641 E880 A4C7 575F 79C4 E1AC
+
+Show key details:
+
+    gpg --list-keys --keyid-format LONG
+
+Expected public-key output should contain:
+
+    pub   ed25519/A4C7575F79C4E1AC
+
+Do NOT trust any key whose fingerprint differs from the official
+fingerprint listed above.
+
+---------------------------------------------------------------------
+
+This signing key is used to sign:
+
+• Git commits
+• Git tags
+• Release archives
+• Release checksum manifests
+• Deployment statements
+• Machine-readable deployment manifests
+• Verification documents
+
+---------------------------------------------------------------------
+
+Key Transition Policy
+
+Older ATAMO signing keys should no longer be trusted for new releases
+unless explicitly re-authorized through a signed transition statement.
+
+If the ATAMO release signing key ever changes again, a transition
+statement should be:
+
+• signed by the previous trusted key
+• signed by the new trusted key
+• published in the repository
+• published in release notes
+• published on the official website
+
+---------------------------------------------------------------------
+
+Official Public Key
+
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mDMEagUeTxYJKwYBBAHaRw8BAQdA2oIWQ4WMIruSubmJedF+9WaZPGqoYDCwlzzR
+2TXl6Wy0SUFUQU1PIFNlY3VyaXR5IChNYWluIFJlbGVhc2UgU2lnbmluZyBBdXRo
+b3JpdHkpIDxzZWN1cml0eUBhdGFtby1hdG1zLm9yZz6IlgQTFgoAPhYhBH/2jUoq
+VPjMhkHogKTHV195xOGsBQJqBR5PAhsDBQkDwmcABQsJCAcCBhUKCQgLAgQWAgMB
+Ah4BAheAAAoJEKTHV195xOGsoSMBAPojgtnhzERaxqOfaaznAahidi1gMFped4LJ
+0lWJFBY4AP49sLVZTfHhRDa3/vyj4QtNHOTdLp34bx7d31fPCuAxCbg4BGoFHk8S
+CisGAQQBl1UBBQEBB0CrXnugKve13Zdf/PxjGKx2tv4emJK74ejULmxkn5HPLwMB
+CAeIfgQYFgoAJhYhBH/2jUoqVPjMhkHogKTHV195xOGsBQJqBR5PAhsMBQkDwmcA
+AAoJEKTHV195xOGs/9kA/32Asy3JI+33d30p7PysGaQbVGWD1aUaC5N4nt4Zry5F
+APwPujpJIHgrXwQplUvRo/ES3XO7IA9APbWw1um78Z29AA==
+=3Kev
+-----END PGP PUBLIC KEY BLOCK-----
+
+---------------------------------------------------------------------
+
+Repository Verification Notes
+
+The official ATAMO repository should contain:
+
+• signed commits
+• signed tags
+• signed release manifests
+• signed deployment statements
+
+Users should independently verify signatures before trusting release
+artifacts or deployment references.
+
+Official repository:
+
+https://github.com/atamo-atms/atamo-project
+
+Official domain:
+
+https://wwww.atamo-atms.org

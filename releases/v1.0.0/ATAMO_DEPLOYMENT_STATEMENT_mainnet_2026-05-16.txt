@@ -1,0 +1,195 @@
+ATAMO OFFICIAL DEPLOYMENT STATEMENT
+Ethereum Mainnet
+Release Version: v1.0.0
+Release Date: 2026-05-16
+
+============================================================
+PROJECT INFORMATION
+============================================================
+
+Project Name:
+ATAMO (ATMS)
+
+Official Website:
+https://www.atamo-atms.org
+
+Official Repository:
+https://github.com/atamo-atms/atamo-project
+
+Canonical Release Commit:
+See signed Git tag v1.0.0
+
+Signed Git Tag:
+v1.0.0
+
+Release Signing Key Fingerprint:
+7FF6 8D4A 2A54 F8CC 8641 E880 A4C7 575F 79C4 E1AC
+
+============================================================
+CANONICAL USER-FACING TOKEN
+============================================================
+
+ATMS Token Proxy (Canonical Token Address):
+0x38604c42c16e29BbFbc5479668453f18cB6cf335
+
+This proxy contract is the ONLY canonical user-facing
+ATMS token contract on Ethereum Mainnet.
+
+Users, exchanges, wallets, custodians, explorers,
+indexers, analytics providers, and integrations MUST
+use the proxy address listed above.
+
+Implementation contracts are NOT token integration
+addresses and MUST NOT be treated as user-facing tokens.
+
+SecureToken Implementation Contract:
+0xD0E06380aF1927c5d929625406d7E9896a80C09c
+
+============================================================
+GOVERNANCE AND CONTROL STRUCTURE
+============================================================
+
+Safe Controller:
+0xe3b72bdb899364ce86949746D31CCba5f384b949
+
+Timelock Proxy:
+0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8
+
+Timelock Implementation:
+0xb0d8dc6a08Cb4F93a795c53867ac990C8ce4B0E0
+
+ATMSParticipationVault:
+0x01273Ef57CE09C4Aa615E3bd95eF2b9DD54fd0E4
+
+TokenActionRecorder:
+0xAA7152784479Ed53147A12514602968327c9965E
+
+Governance Ownership Chain:
+
+Safe Controller
+    -> owns Timelock Proxy
+        -> controls SecureToken Proxy upgrades and minting
+
+============================================================
+SECURITY CONFIGURATION
+============================================================
+
+Timelock Minimum Delay:
+172800 seconds (48 hours)
+
+Timelock Grace Period:
+5184000 seconds (60 days)
+
+Maximum ATMS Supply:
+200,000,000 ATMS
+
+Current Supply At Release:
+0 ATMS
+
+Mint Authority:
+Timelock only
+
+Pause Authority:
+Timelock only
+
+Upgradeability Model:
+UUPS with Timelock-governed request/approve/execute flow
+
+SecureToken Ownership Renouncement:
+Permanently disabled
+
+Timelock Ownership Renouncement:
+Permanently disabled
+
+Timelock Upgrade Authorization:
+Timelock self-call only
+
+============================================================
+VERIFICATION STATUS
+============================================================
+
+All deployed contracts listed in this statement were
+verified on Etherscan.
+
+Hardhat Upgrade Validation:
+PASS
+
+Hardhat Test Suite:
+PASS
+
+Hardhat Test Count:
+299
+
+Echidna Invariant Testing:
+PASS
+
+Echidna Targets:
+- SecureToken
+- Timelock
+- ATMSParticipationVault
+- TokenActionRecorder
+
+============================================================
+THIRD-PARTY AUDIT STATUS
+============================================================
+
+No third-party audit is claimed as part of this release.
+
+This release includes:
+- Hardhat automated testing
+- Hardhat upgrade validation
+- Echidna invariant fuzz testing
+- Manual deployment verification
+- On-chain ownership verification
+
+============================================================
+DEPLOYMENT ADDRESSES
+============================================================
+
+Timelock Proxy:
+0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8
+
+Timelock Implementation:
+0xb0d8dc6a08Cb4F93a795c53867ac990C8ce4B0E0
+
+SecureToken Proxy:
+0x38604c42c16e29BbFbc5479668453f18cB6cf335
+
+SecureToken Implementation:
+0xD0E06380aF1927c5d929625406d7E9896a80C09c
+
+ATMSParticipationVault:
+0x01273Ef57CE09C4Aa615E3bd95eF2b9DD54fd0E4
+
+TokenActionRecorder:
+0xAA7152784479Ed53147A12514602968327c9965E
+
+============================================================
+ARTIFACT INTEGRITY FILES
+============================================================
+
+SHA256SUMS
+SHA256SUMS.asc
+
+The SHA256SUMS file contains SHA256 hashes for all
+release artifacts.
+
+SHA256SUMS.asc is the detached GPG signature for the
+SHA256SUMS file.
+
+============================================================
+RELEASE INTEGRITY
+============================================================
+
+Canonical Git Commit:
+See signed Git tag v1.0.0
+
+Signed Git Tag:
+v1.0.0
+
+Release Signing Key Fingerprint:
+7FF6 8D4A 2A54 F8CC 8641 E880 A4C7 575F 79C4 E1AC
+
+============================================================
+END OF STATEMENT
+============================================================

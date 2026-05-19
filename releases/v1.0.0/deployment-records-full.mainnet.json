@@ -1,0 +1,290 @@
+{
+  "recordFormat": "ATAMO_DEPLOYMENT_RECORDS_FULL_V2",
+  "project": {
+    "name": "ATAMO",
+    "symbol": "ATMS",
+    "version": "v1.0.0",
+    "repository": "https://github.com/atamo-atms/atamo-project",
+    "website": "https://www.atamo-atms.org"
+  },
+  "network": {
+    "name": "Ethereum Mainnet",
+    "chainId": 1
+  },
+  "release": {
+    "version": "v1.0.0",
+    "releaseDate": "2026-05-16",
+    "gitCommit": "SEE_SIGNED_GIT_TAG",
+    "signedGitTag": "v1.0.0",
+    "releaseSigningKeyFingerprint": "7FF6 8D4A 2A54 F8CC 8641 E880 A4C7 575F 79C4 E1AC"
+  },
+  "build": {
+    "framework": "Hardhat",
+    "solidityVersion": "0.8.22",
+    "evmTarget": "paris",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "openzeppelinUpgradeablePattern": "UUPS",
+    "openzeppelinVersion": "5.4.0",
+    "hardhatVersion": "2.28.6"
+  },
+  "deploymentOperator": {
+    "deployerAddress": "0xd9B1d930089854295Ec73c844cEcF79E776bdA2f",
+    "safeController": "0xe3b72bdb899364ce86949746D31CCba5f384b949"
+  },
+  "safeController": {
+    "address": "0xe3b72bdb899364ce86949746D31CCba5f384b949",
+    "network": "Ethereum Mainnet",
+    "threshold": "2 out of 3 signers",
+    "role": "Root multisignature governance authority",
+    "etherscan": "https://etherscan.io/address/0xe3b72bdb899364ce86949746D31CCba5f384b949",
+    "safeApp": "https://app.safe.global/home?safe=eth:0xe3b72bdb899364ce86949746D31CCba5f384b949"
+  },
+  "contracts": {
+    "timelockProxy": {
+      "name": "Timelock Proxy",
+      "sourceContract": "Timelock.sol",
+      "type": "ERC1967 UUPS Proxy",
+      "address": "0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8",
+      "implementation": "0xb0d8dc6a08Cb4F93a795c53867ac990C8ce4B0E0",
+      "owner": "0xe3b72bdb899364ce86949746D31CCba5f384b949",
+      "guardian": "0xe3b72bdb899364ce86949746D31CCba5f384b949",
+      "minDelaySeconds": 172800,
+      "gracePeriodSeconds": 5184000,
+      "upgradeAuthorization": "Timelock self-call only",
+      "renounceOwnershipDisabled": true,
+      "verified": true,
+      "deploymentTx": "0x8beb23bccae3d518ce73bb092514f896b542ba4e359e96ba171903562e3ab718",
+      "deploymentBlock": 25103023,
+      "etherscan": "https://etherscan.io/address/0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8"
+    },
+    "timelockImplementation": {
+      "name": "Timelock Implementation",
+      "sourceContract": "Timelock.sol",
+      "type": "Implementation Contract",
+      "address": "0xb0d8dc6a08Cb4F93a795c53867ac990C8ce4B0E0",
+      "proxy": "0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8",
+      "verified": true,
+      "deploymentTx": "0x703bba61584ac4bf5e9f233fde762884edf77a43c3bada748896bb6eafaeb720",
+      "deploymentBlock": 25103022,
+      "runtimeBytecodeHash": "0xf74b63aaa67f87fd00fc0e7d47ed7ea2565c2a0fe7a1061a6f07c9a460f0125e"
+    },
+    "secureTokenProxy": {
+      "name": "SecureToken Proxy",
+      "tokenName": "ATAMO",
+      "tokenSymbol": "ATMS",
+      "sourceContract": "SecureToken.sol",
+      "type": "ERC20 UUPS Proxy",
+      "address": "0x38604c42c16e29BbFbc5479668453f18cB6cf335",
+      "implementation": "0xD0E06380aF1927c5d929625406d7E9896a80C09c",
+      "owner": "0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8",
+      "timelock": "0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8",
+      "decimals": 18,
+      "initialSupply": "0",
+      "currentTotalSupplyAtRelease": "0",
+      "maxSupplyHuman": "200,000,000 ATMS",
+      "maxSupplyBaseUnits": "200000000000000000000000000",
+      "mintAuthority": "Timelock only",
+      "pauseAuthority": "Timelock only",
+      "upgradeAuthorization": "Timelock-controlled request/approve/upgrade flow",
+      "renounceOwnershipDisabled": true,
+      "canonicalUserFacingToken": true,
+      "verified": true,
+      "deploymentTx": "0x1f55b650dcdee175936891a8272ac68e48eb89385f9e7f0382f4895822568270",
+      "deploymentBlock": 25103025,
+      "etherscan": "https://etherscan.io/address/0x38604c42c16e29BbFbc5479668453f18cB6cf335"
+    },
+    "secureTokenImplementation": {
+      "name": "SecureToken Implementation",
+      "sourceContract": "SecureToken.sol",
+      "type": "Implementation Contract",
+      "address": "0xD0E06380aF1927c5d929625406d7E9896a80C09c",
+      "proxy": "0x38604c42c16e29BbFbc5479668453f18cB6cf335",
+      "verified": true,
+      "deploymentTx": "0xed96b1756a79bdf20391c33d268c9fd1716b818b26daa8711a359e33140784ff",
+      "deploymentBlock": 25103024,
+      "runtimeBytecodeHash": "0x70f20b9a409d1a50bd683ab8bca4177c523358fe6feb24cc30c7c3bea1f5f913"
+    },
+    "tokenActionRecorder": {
+      "name": "TokenActionRecorder",
+      "sourceContract": "TokenActionRecorder.sol",
+      "type": "Governance Metadata Registry",
+      "address": "0xAA7152784479Ed53147A12514602968327c9965E",
+      "timelock": "0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8",
+      "safe": "0xe3b72bdb899364ce86949746D31CCba5f384b949",
+      "doesNotExecuteTimelockOperations": true,
+      "verified": true,
+      "deploymentTx": "0xffdf9145502c52f6afba53265efc378b2354fadadaf791b1f829c6a0ce670707",
+      "deploymentBlock": 25103027,
+      "runtimeBytecodeHash": "0x570a2c0fd3d1347d67c60e9e1d1b6dfc7792985cba706c1fc3b73519b32a83f4"
+    },
+    "atmsParticipationVault": {
+      "name": "ATMSParticipationVault",
+      "sourceContract": "ATMSParticipationVault.sol",
+      "type": "Participation / Staking / Governance Registry",
+      "address": "0x01273Ef57CE09C4Aa615E3bd95eF2b9DD54fd0E4",
+      "token": "0x38604c42c16e29BbFbc5479668453f18cB6cf335",
+      "controller": "0xe3b72bdb899364ce86949746D31CCba5f384b949",
+      "minimumStakeBaseUnits": "50000000000000000000000",
+      "minimumStakeHuman": "50,000 ATMS",
+      "cooldownPeriodSeconds": 2592000,
+      "supportThresholdBaseUnits": "100000000000000000000000",
+      "supportThresholdHuman": "100,000 ATMS",
+      "proposalCreationCooldownSeconds": 86400,
+      "rewardEligibilityAgeSeconds": 2592000,
+      "maxActiveLots": 5,
+      "doesNotExecuteTokenGovernance": true,
+      "cannotRecoverCanonicalATMS": true,
+      "verified": true,
+      "deploymentTx": "0x39d4c50ea8df787486af5881bb61592d609f60b5c4ecedc6c2d02af3566487d7",
+      "deploymentBlock": 25103164,
+      "runtimeBytecodeHash": "0x876945d6a9181ad559a8b2de403ddb5eab2aded8aafaef95d6c3f5371b3429af"
+    }
+  },
+  "deploymentSequence": [
+    {
+      "step": 1,
+      "contract": "Timelock Implementation",
+      "address": "0xb0d8dc6a08Cb4F93a795c53867ac990C8ce4B0E0",
+      "transactionHash": "0x703bba61584ac4bf5e9f233fde762884edf77a43c3bada748896bb6eafaeb720",
+      "blockNumber": 25103022
+    },
+    {
+      "step": 2,
+      "contract": "Timelock Proxy",
+      "address": "0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8",
+      "transactionHash": "0x8beb23bccae3d518ce73bb092514f896b542ba4e359e96ba171903562e3ab718",
+      "blockNumber": 25103023
+    },
+    {
+      "step": 3,
+      "contract": "SecureToken Implementation",
+      "address": "0xD0E06380aF1927c5d929625406d7E9896a80C09c",
+      "transactionHash": "0xed96b1756a79bdf20391c33d268c9fd1716b818b26daa8711a359e33140784ff",
+      "blockNumber": 25103024
+    },
+    {
+      "step": 4,
+      "contract": "SecureToken Proxy",
+      "address": "0x38604c42c16e29BbFbc5479668453f18cB6cf335",
+      "transactionHash": "0x1f55b650dcdee175936891a8272ac68e48eb89385f9e7f0382f4895822568270",
+      "blockNumber": 25103025
+    },
+    {
+      "step": 5,
+      "contract": "TokenActionRecorder",
+      "address": "0xAA7152784479Ed53147A12514602968327c9965E",
+      "transactionHash": "0xffdf9145502c52f6afba53265efc378b2354fadadaf791b1f829c6a0ce670707",
+      "blockNumber": 25103027
+    },
+    {
+      "step": 6,
+      "contract": "ATMSParticipationVault",
+      "address": "0x01273Ef57CE09C4Aa615E3bd95eF2b9DD54fd0E4",
+      "transactionHash": "0x39d4c50ea8df787486af5881bb61592d609f60b5c4ecedc6c2d02af3566487d7",
+      "blockNumber": 25103164
+    }
+  ],
+  "verificationResults": {
+    "etherscanVerified": true,
+    "proxyContractsRecognized": true,
+    "hardhatUpgradeValidation": true,
+    "secureTokenProxy": {
+      "name": "ATAMO",
+      "symbol": "ATMS",
+      "decimals": "18",
+      "owner": "0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8",
+      "timelock": "0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8",
+      "totalSupply": "0"
+    },
+    "timelockProxy": {
+      "owner": "0xe3b72bdb899364ce86949746D31CCba5f384b949",
+      "guardian": "0xe3b72bdb899364ce86949746D31CCba5f384b949",
+      "minDelay": "172800",
+      "gracePeriod": "5184000"
+    },
+    "atmsParticipationVault": {
+      "token": "0x38604c42c16e29BbFbc5479668453f18cB6cf335",
+      "controller": "0xe3b72bdb899364ce86949746D31CCba5f384b949",
+      "minimumStake": "50000000000000000000000",
+      "supportThreshold": "100000000000000000000000"
+    },
+    "tokenActionRecorder": {
+      "timelock": "0x2778BC96422AeD7D7Ac7CE21372Aa42c525A86B8",
+      "safe": "0xe3b72bdb899364ce86949746D31CCba5f384b949",
+      "proposalCount": "0"
+    }
+  },
+  "securityValidation": {
+    "hardhatTests": {
+      "status": "passing",
+      "testCount": 299
+    },
+    "echidna": {
+      "secureToken": "passing",
+      "timelock": "passing",
+      "vault": "passing",
+      "tokenActionRecorder": "passing"
+    },
+    "ownershipDestructionProtection": {
+      "secureTokenRenounceOwnershipDisabled": true,
+      "timelockRenounceOwnershipDisabled": true,
+      "vaultOwnableBased": false,
+      "tokenActionRecorderOwnableBased": false
+    },
+    "upgradeControls": {
+      "secureTokenUpgradeable": true,
+      "secureTokenUpgradeControl": "Timelock-governed UUPS with request/approve/consume flow",
+      "timelockUpgradeable": true,
+      "timelockUpgradeControl": "Timelock self-call only"
+    }
+  },
+  "supplyStateAtRelease": {
+    "initialSupply": "0",
+    "currentTotalSupply": "0",
+    "maxSupplyBaseUnits": "200000000000000000000000000",
+    "maxSupplyHuman": "200,000,000 ATMS",
+    "mintingEnabled": true,
+    "mintAuthority": "Timelock only",
+    "mintingRequiresSafeAndTimelockDelay": true
+  },
+  "auditStatus": {
+    "thirdPartyAudit": {
+      "status": "not_completed",
+      "auditor": null,
+      "report": null
+    },
+    "internalValidation": {
+      "hardhatTestsPassing": true,
+      "echidnaPassing": true,
+      "manualDeploymentVerificationCompleted": true
+    }
+  },
+  "releaseArtifacts": [
+    "deployment-manifest.mainnet.json",
+    "deployment-records-full.mainnet.json",
+    "ATAMO_DEPLOYMENT_STATEMENT_mainnet_2026-05-16.txt",
+    "SHA256SUMS",
+    "SHA256SUMS.asc"
+  ],
+  "artifactIntegrity": {
+    "checksumFile": "SHA256SUMS",
+    "checksumSignatureFile": "SHA256SUMS.asc",
+    "checksumAlgorithm": "SHA256",
+    "signatureFormat": "ASCII-armored detached GPG signature"
+},
+  "userSafety": {
+    "canonicalUserFacingToken": "0x38604c42c16e29BbFbc5479668453f18cB6cf335",
+    "usersShouldNotUseImplementationContracts": true,
+    "implementationContractsAreNotTokenIntegrationAddresses": true
+  },
+  "notes": [
+    "The canonical ATMS token address is the SecureToken proxy, not the implementation contract.",
+    "The SecureToken owner and timelock are the Timelock proxy.",
+    "The Timelock proxy owner is the Safe controller.",
+    "The ATMSParticipationVault does not execute token governance actions directly.",
+    "Third-party audit is not claimed in this release record unless a signed audit report is later added."
+  ]
+}

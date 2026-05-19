@@ -1,0 +1,68 @@
+# Node modules
+node_modules/
+
+# Hardhat
+/artifacts
+/cache/
+/coverage/
+/.openzeppelin/
+
+# Git
+./.git
+
+# Environment variables
+.env
+.env.*
+
+governance-ledger.json
+atamo-release-key-secret-backup.asc
+atamo-release-key-revocation.asc
+*.log
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+
+# Typechain
+typechain/
+typechain-types/
+
+# Local deployments
+deployments/
+
+# solidity-coverage files
+/coverage
+/coverage.json
+
+# Hardhat Ignition default folder for deployments against a local node
+ignition/deployments/
+ignition/deployments/chain-31337
+
+# Private deployment material
+deployments/private/
+
+# PGP private material - NEVER COMMIT
+*secret*
+*private*
+*backup*
+*revoke*
+revoke.asc
+*.rev
+*.key
+*.gpg
+
+# Security tooling generated artifacts
+crytic-export/
+echidna-corpus/
