@@ -1,8 +1,12 @@
 {
-  "name": "atamo",
+  "name": "@atamo-atms/atamo-project",
   "version": "1.0.0",
-  "description": "",
+  "description": "ATAMO protocol smart contracts, governance, participation vault, and deployment infrastructure.",
   "main": "index.js",
+  "private": false,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
@@ -10,8 +14,18 @@
     "validate:timelock": "hardhat run scripts/validateUpgradeTimelock.js --network mainnet",
     "monitor:timelock": "node scripts/monitorTimelock.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "ethereum",
+    "solidity",
+    "hardhat",
+    "governance",
+    "token",
+    "staking",
+    "vault",
+    "atamo",
+    "atms"
+  ],
+  "author": "ATAMO",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
