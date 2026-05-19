@@ -1,0 +1,15 @@
+.env
+.env.*
+node_modules/
+cache/
+artifacts/
+coverage/
+coverage.json
+typechain-types/
+crytic-export/
+echidna-corpus/
+.openzeppelin/
+deployments/
+governance-ledger.json
+*.log
+echidna.yaml

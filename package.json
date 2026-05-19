@@ -1,6 +1,6 @@
 {
   "name": "@atamo-atms/atamo-project",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "ATAMO protocol smart contracts, governance, participation vault, and deployment infrastructure.",
   "main": "index.js",
   "private": false,
